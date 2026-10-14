@@ -25,6 +25,8 @@ export const Search = forwardRef<HTMLInputElement, SearchInputProps>(
             children,
             value,
             trackingProps,
+            disabled,
+            readOnly,
             ...rest
         } = props;
 
@@ -79,11 +81,14 @@ export const Search = forwardRef<HTMLInputElement, SearchInputProps>(
                                     trackingProps?.extra,
                                     rest,
                                 )}
+                                disabled={disabled}
+                                readOnly={readOnly}
                             />
                             <button
                                 className="clear-button"
                                 type="button"
                                 onClick={handleClick}
+                                disabled={disabled || readOnly}
                             >
                                 <span className="jkl-sr-only">
                                     Tilbakestill søkefeltet
