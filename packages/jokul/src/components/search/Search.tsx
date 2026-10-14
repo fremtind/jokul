@@ -87,6 +87,7 @@ export const Search = forwardRef<HTMLInputElement, SearchInputProps>(
                                 className="clear-button"
                                 type="button"
                                 onClick={clearInput}
+                                disabled={disabled || readOnly}
                             >
                                 <span className="jkl-sr-only">
                                     Tilbakestill søkefeltet
