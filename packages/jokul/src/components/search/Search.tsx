@@ -63,7 +63,11 @@ export const Search = forwardRef<HTMLInputElement, SearchInputProps>(
                     label={label}
                     data-testid="jkl-search"
                     render={(inputProps) => (
-                        <div className="input-wrapper" data-icon={icon}>
+                        <div
+                            className="jkl-search__wrapper"
+                            data-icon={icon}
+                            data-invalid={inputProps["aria-invalid"]}
+                        >
                             <input
                                 ref={ref}
                                 type="search"
@@ -85,7 +89,7 @@ export const Search = forwardRef<HTMLInputElement, SearchInputProps>(
                                 readOnly={readOnly}
                             />
                             <button
-                                className="clear-button"
+                                className="jkl-search__clear-button"
                                 type="button"
                                 onClick={handleClick}
                                 disabled={disabled || readOnly}
@@ -94,10 +98,10 @@ export const Search = forwardRef<HTMLInputElement, SearchInputProps>(
                                     Tilbakestill søkefeltet
                                 </span>
                             </button>
+                            {children}
                         </div>
                     )}
                 />
-                {children}
             </div>
         );
     },
