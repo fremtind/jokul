@@ -54,12 +54,9 @@ export const Combobox: FC<ComboboxProps> = (props) => {
         description,
         hasTagHover,
         tooltip,
-<<<<<<< HEAD
         trackingProps,
-=======
         disabled,
         readOnly,
->>>>>>> c1b4911c4d (Gi Combobox disabled og readOnly)
     } = props;
     // Begge tilstandene låser utvalget: menyen skal ikke kunne åpnes og tagger ikke fjernes.
     const locked = disabled || readOnly;
@@ -463,7 +460,6 @@ export const Combobox: FC<ComboboxProps> = (props) => {
                                 selectedValue.length > 0 ? "" : placeholder
                             }
                             autoComplete="off"
-<<<<<<< HEAD
                             data-track-component-name={COMPONENT_NAMES.Combobox}
                             data-track-id={
                                 trackingProps?.id ??
@@ -475,10 +471,8 @@ export const Combobox: FC<ComboboxProps> = (props) => {
                                 trackingProps?.extra,
                                 props,
                             )}
-=======
                             disabled={disabled}
                             readOnly={readOnly}
->>>>>>> c1b4911c4d (Gi Combobox disabled og readOnly)
                         />
                     </div>
 
