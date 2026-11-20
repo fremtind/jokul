@@ -59,7 +59,7 @@
                 "weight": {
                     "type": "object",
                     "properties": {
-                        "regular": {
+                        "normal": {
                             "type": "object",
                             "properties": {
                                 "type": {
@@ -86,7 +86,7 @@
                             }
                         }
                     },
-                    "required": ["regular", "bold"]
+                    "required": ["normal", "bold"]
                 }
             },
             "required": ["face", "family", "weight"]

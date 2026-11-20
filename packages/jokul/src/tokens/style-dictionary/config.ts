@@ -1,7 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Config } from "style-dictionary/types";
-import { isThemeName } from "../../theme/utils.js";
-import type { Brand } from "../../utilities/types.js";
 
 export const PREFIX = "jkl";
 
@@ -86,33 +84,27 @@ export const jokulTokens: Config = {
     },
 };
 
-/**
- * Lager en separat CSS-config per brand for å bygge en egen SCSS-fil med et
- * komplett, brand-spesifikt fargesett basert på base tokens og brand tokens.
- */
-export function createBrandConfig(brand: Brand): Config {
-    const typographySource = `src/tokens/brands/typography.${brand}.tokens.json`;
-    const typography = existsSync(typographySource)
-        ? JSON.parse(readFileSync(typographySource, "utf8"))
-        : undefined;
-    // Eika-banktemaene deler foreløpig Eikas fontfiler for å unngå duplisering.
-    const fontsFrom =
-        typography?.$extensions?.["no.fremtind.jokul"]?.fontsFrom ?? brand;
-    if (!isThemeName(fontsFrom)) {
-        throw new Error(`Ugyldig fontsFrom i ${typographySource}.`);
-    }
-    const brandSources = [
-        `src/tokens/brands/color.${brand}.tokens.json`,
-        typographySource,
-    ].filter((source) => existsSync(source));
-
+/** Setter opp bygging av farger og fonter til Sass for én merkevare. */
+export function createBrandConfig({
+    brand,
+    source,
+    outputDir,
+    fontsFrom = brand,
+    baseFontsModule = "../../fonts",
+}: {
+    brand: string;
+    source: string[];
+    outputDir: string;
+    fontsFrom?: string;
+    baseFontsModule?: string | null;
+}): Config {
     return {
         ...jokulTokens,
-        source: [...(jokulTokens.source ?? []), ...brandSources],
+        source,
         platforms: {
             css: {
                 ...jokulTokens.platforms?.css,
-                buildPath: `./src/styles/theme/brands/${brand}/`,
+                buildPath: join(outputDir, "/"),
                 files: [
                     {
                         filter: "isColorSchemeValue",
@@ -128,8 +120,7 @@ export function createBrandConfig(brand: Brand): Config {
                         format: "css/brand-fonts",
                         options: {
                             selector: `[data-brand="${brand}"]`,
-                            // Relativt fra buildPath ovenfor til src/styles/theme/_fonts.scss
-                            baseFontsModule: "../../fonts",
+                            baseFontsModule,
                             webfontsSubdir: `brands/${fontsFrom}`,
                             webfontsVarName: `webfonts-dir-${brand}`,
                         },

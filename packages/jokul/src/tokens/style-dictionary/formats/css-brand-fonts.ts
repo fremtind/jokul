@@ -9,7 +9,7 @@ import { PREFIX } from "../config.js";
 
 type BrandFontsOptions = {
     selector?: string;
-    baseFontsModule?: string;
+    baseFontsModule?: string | null;
     webfontsSubdir?: string;
     webfontsVarName?: string;
 };
@@ -62,14 +62,9 @@ const cssBrandFontsFormat: Format = {
         const webfontsSubdir = options?.webfontsSubdir;
         const webfontsVarName = options?.webfontsVarName;
 
-        if (
-            !selector ||
-            !baseFontsModule ||
-            !webfontsSubdir ||
-            !webfontsVarName
-        ) {
+        if (!selector || !webfontsSubdir || !webfontsVarName) {
             throw new Error(
-                'The "css/brand-fonts" format requires selector, baseFontsModule, webfontsSubdir and webfontsVarName options.',
+                'The "css/brand-fonts" format requires selector, webfontsSubdir and webfontsVarName options.',
             );
         }
 
@@ -100,11 +95,11 @@ const cssBrandFontsFormat: Format = {
             .join("\n");
 
         return `${await fileHeader({ file })}
-@use "${baseFontsModule}" as jokul-fonts;
+${baseFontsModule ? `@use "${baseFontsModule}" as jokul-fonts;` : '$webfonts-dir: "/fonts" !default;'}
 
 // Arver $webfonts-dir slik at konsumenter som flytter fontmappa bare trenger å
 // konfigurere den ene variabelen. Kan fortsatt overstyres alene ved behov.
-$${webfontsVarName}: "#{jokul-fonts.$webfonts-dir}/${webfontsSubdir}" !default;
+$${webfontsVarName}: "#{${baseFontsModule ? "jokul-fonts." : ""}$webfonts-dir}/${webfontsSubdir}" !default;
 
 @layer jokul.theme {
 ${faceDeclarations}
