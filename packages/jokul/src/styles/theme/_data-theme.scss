@@ -1,0 +1,21 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+
+@layer jokul.theme {
+    :root,
+    [data-theme="light"] {
+        --jkl-opacity-hover: 10%;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+            --jkl-opacity-hover: 15%;
+        }
+    }
+
+    [data-theme="dark"] {
+        --jkl-opacity-hover: 15%;
+    }
+}
