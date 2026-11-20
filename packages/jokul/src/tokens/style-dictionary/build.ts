@@ -1,5 +1,7 @@
-import { writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
 import StyleDictionary from "style-dictionary";
+import { isThemeName } from "../../theme/utils.js";
 import { BRANDS } from "../../utilities/types.js";
 import { createBrandConfig, jokulTokens } from "./config.js";
 import "./register.js";
@@ -13,7 +15,27 @@ async function build() {
 
     for (const brand of BRANDS) {
         console.log(`⚙️ Building separate color output for brand "${brand}"`);
-        const brandDictionary = new StyleDictionary(createBrandConfig(brand));
+        const typographySource = `src/tokens/brands/typography.${brand}.tokens.json`;
+        const typography = existsSync(typographySource)
+            ? JSON.parse(await readFile(typographySource, "utf8"))
+            : undefined;
+        const fontsFrom =
+            typography?.$extensions?.["no.fremtind.jokul"]?.fontsFrom ?? brand;
+        if (!isThemeName(fontsFrom)) {
+            throw new Error(`Ugyldig fontsFrom i ${typographySource}.`);
+        }
+        const source = [
+            `src/tokens/brands/color.${brand}.tokens.json`,
+            typographySource,
+        ].filter((path) => existsSync(path));
+        const brandDictionary = new StyleDictionary(
+            createBrandConfig({
+                brand,
+                fontsFrom,
+                source: [...(jokulTokens.source ?? []), ...source],
+                outputDir: `./src/styles/theme/brands/${brand}`,
+            }),
+        );
         await brandDictionary.buildPlatform("css");
     }
 
