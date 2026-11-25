@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import React, { forwardRef } from "react";
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { FieldGroup } from "../../components/input-group/FieldGroup.js";
 import { formatBytes } from "../../utilities/formatters/bytes/formatBytes.js";
 import { Dropzone } from "./internal/Dropzone.js";
@@ -25,7 +25,32 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
             ...rest
         } = props;
 
+        const inputRef = useRef<HTMLInputElement>(null);
+        useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+
+        // Når en fil fjernes forsvinner knappen som hadde fokus. Flytt fokus til
+        // filvelgeren så brukeren ikke havner på toppen av siden.
+        const previousFileCount = useRef(value.length);
+        useEffect(() => {
+            const fileWasRemoved = value.length < previousFileCount.current;
+            previousFileCount.current = value.length;
+            const focusWasLost =
+                !document.activeElement ||
+                document.activeElement === document.body;
+            if (fileWasRemoved && focusWasLost) {
+                inputRef.current?.focus();
+            }
+        }, [value.length]);
+
         const hasFiles = value.length > 0;
+        const fileCountText = hasFiles
+            ? `${value.length} ${value.length === 1 ? "fil" : "filer"} valgt`
+            : "Ingen filer valgt";
+        const fileCountAnnouncement = (
+            <p className="jkl-sr-only" aria-live="polite">
+                {fileCountText}
+            </p>
+        );
 
         const fieldGroupProps = {
             ...rest,
@@ -73,15 +98,19 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                                     multiple={multiple}
                                     trackingProps={trackingProps}
                                     variant={variant}
-                                    ref={ref}
+                                    ref={inputRef}
                                 />
                             </div>
                         </Dropzone>
                         {value.length > 0 && (
-                            <ul className="jkl-file-input__files">
+                            <ul
+                                className="jkl-file-input__files"
+                                aria-label="Valgte filer"
+                            >
                                 {children}
                             </ul>
                         )}
+                        {fileCountAnnouncement}
                     </FieldGroup>
                 </FileInputContextProvider>
             );
@@ -114,7 +143,10 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                         variant={variant}
                     >
                         {value.length > 0 && (
-                            <ul className="jkl-file-input__files">
+                            <ul
+                                className="jkl-file-input__files"
+                                aria-label="Valgte filer"
+                            >
                                 {children}
                             </ul>
                         )}
@@ -129,10 +161,11 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                                 multiple={multiple}
                                 trackingProps={trackingProps}
                                 variant={variant}
-                                ref={ref}
+                                ref={inputRef}
                             />
                         </div>
                     </Dropzone>
+                    {fileCountAnnouncement}
                 </FieldGroup>
             </FileInputContextProvider>
         );
