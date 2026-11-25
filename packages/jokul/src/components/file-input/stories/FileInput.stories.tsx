@@ -6,7 +6,6 @@ import FileStory, { FileDelete } from "../../file/stories/File.stories.js";
 import { Flex } from "../../flex/index.js";
 import { FileInput } from "../FileInput.js";
 import { Dropzone } from "../internal/Dropzone.js";
-import { MaxSize } from "../internal/MaxSize.js";
 import type { UploadedFile } from "../types.js";
 
 import "../styles/_index.scss";
@@ -14,7 +13,7 @@ import "../styles/_index.scss";
 const meta = {
     title: "Komponenter/File Input",
     component: FileInput,
-    subcomponents: { File, Dropzone, MaxSize },
+    subcomponents: { File, Dropzone },
     args: {
         variant: "flexible",
         value: [],
