@@ -288,7 +288,7 @@ jobs:
                     git config user.email "fremtind.designsystem@fremtind.no"
                     git config user.name "fremtind-bot"
                     git remote set-url origin https://x-access-token:${GH_TOKEN}@github.com/fremtind/jokul.git
-                    pnpm gh-pages --add --dist storybook-static --dest ${{ env.PREVIEW_PATH }} --message "docs: preview #${{ github.event.number }}"
+                    pnpm gh-pages --dist storybook-static --dest ${{ env.PREVIEW_PATH }} --message "docs: preview #${{ github.event.number }}"
 
             -   name: Add a comment with a link to the preview
                 uses: marocchino/sticky-pull-request-comment@da224cb0e3c8b27cae68d40c93649421b5b93e45
