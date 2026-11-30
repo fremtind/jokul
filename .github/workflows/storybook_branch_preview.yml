@@ -51,7 +51,7 @@ jobs:
                     git config user.email "fremtind.designsystem@fremtind.no"
                     git config user.name "fremtind-bot"
                     git remote set-url origin https://x-access-token:${GH_TOKEN}@github.com/fremtind/jokul.git
-                    pnpm gh-pages --add --dist storybook-static --dest ${{ steps.release-tag.outputs.tag || 'latest' }} --message "docs: branch preview ${{ github.ref_name }}"
+                    pnpm gh-pages --dist storybook-static --dest ${{ steps.release-tag.outputs.tag || 'latest' }} --message "docs: branch preview ${{ github.ref_name }}"
 
             -   name: Add preview link to summary
                 run: |
