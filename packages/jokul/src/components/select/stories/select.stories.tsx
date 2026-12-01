@@ -90,8 +90,7 @@ export const Disabled: Story = {
     },
 };
 
-export const ManyOptions: Story = {
-    name: "Select med mange valg",
+export const SelectInline: Story = {
     args: {
         label: "Hva jobber du som?",
         items: [
