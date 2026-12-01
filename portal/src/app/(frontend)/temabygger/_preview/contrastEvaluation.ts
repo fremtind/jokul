@@ -26,7 +26,6 @@ export const CONTRAST_REQUIREMENTS = {
         "border.default": WCAG_UI_CONTRAST_MINIMUM,
         "border.strong": WCAG_UI_CONTRAST_MINIMUM,
         // "border.subdued": WCAG_UI_CONTRAST_MINIMUM,
-        "background.contrast": WCAG_UI_CONTRAST_MINIMUM,
     },
     container: {
         "text.default": WCAG_TEXT_CONTRAST_AAA,
@@ -35,7 +34,6 @@ export const CONTRAST_REQUIREMENTS = {
         "border.default": WCAG_UI_CONTRAST_MINIMUM,
         "border.strong": WCAG_UI_CONTRAST_MINIMUM,
         // "border.subdued": WCAG_UI_CONTRAST_MINIMUM,
-        "background.contrast": WCAG_UI_CONTRAST_MINIMUM,
     },
     "container-accent": {
         "text.default": WCAG_TEXT_CONTRAST_AA,
@@ -44,7 +42,6 @@ export const CONTRAST_REQUIREMENTS = {
         "border.default": WCAG_UI_CONTRAST_MINIMUM,
         "border.strong": WCAG_UI_CONTRAST_MINIMUM,
         // "border.subdued": WCAG_UI_CONTRAST_MINIMUM,
-        "background.contrast": WCAG_UI_CONTRAST_MINIMUM,
     },
     contrast: {
         "text.on-contrast": WCAG_TEXT_CONTRAST_AA,
