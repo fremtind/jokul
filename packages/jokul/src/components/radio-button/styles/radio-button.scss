@@ -9,7 +9,7 @@
         position: relative;
 
         --text-color: var(--jkl-color-text-default);
-        --icon-color: var(--jkl-color-background-contrast);
+        --icon-color: var(--jkl-color-text-accent);
 
         @include jkl.text-style("text-medium");
         @include jkl.reset-outline;

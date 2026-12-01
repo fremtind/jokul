@@ -6,7 +6,7 @@
 @layer jokul.components {
     .jkl-checkbox {
         --text-color: var(--jkl-color-text-default);
-        --icon-color: var(--jkl-color-background-contrast);
+        --icon-color: var(--jkl-color-text-accent);
         --background-color: transparent;
 
         @include jkl.text-style("text-medium");
