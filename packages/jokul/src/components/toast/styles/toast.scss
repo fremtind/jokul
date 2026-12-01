@@ -31,7 +31,7 @@
     }
 
     .jkl-toast {
-        --background-color: var(--jkl-color-background-container-accent);
+        --background-color: var(--jkl-color-background-container);
         --text-color: var(--jkl-color-text-default);
         --icon-color: var(--jkl-color-background-contrast);
         --border-color: var(--jkl-color-border-subdued);
@@ -49,6 +49,10 @@
         position: relative;
 
         @include jkl.text-style("paragraph-medium");
+
+        &[data-color] {
+            --background-color: var(--jkl-color-background-container-accent);
+        }
 
         &__progress {
             position: absolute;
