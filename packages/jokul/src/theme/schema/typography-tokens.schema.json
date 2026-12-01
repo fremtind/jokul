@@ -17,10 +17,19 @@
                         "regular": {
                             "$ref": "/schemas/v1/font-face.schema.json"
                         },
+                        "italic": {
+                            "$ref": "/schemas/v1/font-face.schema.json"
+                        },
                         "bold": {
                             "$ref": "/schemas/v1/font-face.schema.json"
                         },
+                        "bold-italic": {
+                            "$ref": "/schemas/v1/font-face.schema.json"
+                        },
                         "display": {
+                            "$ref": "/schemas/v1/font-face.schema.json"
+                        },
+                        "display-italic": {
                             "$ref": "/schemas/v1/font-face.schema.json"
                         },
                         "mono": {
