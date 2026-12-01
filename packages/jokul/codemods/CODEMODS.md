@@ -196,6 +196,9 @@ Disse gir varsel når de finnes i en fil som bruker `Select`, `NativeSelect` ell
 | `<FileInput variant="small" />` (alle verdier av `variant`)                      | `<FileInput />`                           |
 | `React.ChangeEvent<HTMLInputElement> \| React.DragEvent<HTMLDivElement>`         | `React.ChangeEvent<HTMLInputElement>`     |
 | `.jkl-file-input--has-files` (CSS-selektor)                                      | `.jkl-file-input:has(.jkl-file)`          |
+| `fil.uploadProgress === 0` (og `!==`, `==`, `!=`)                                | `(fil.uploadProgress ?? 0) === 0`         |
+
+`uploadProgress` er valgfri, og `FileInput` setter den ikke lenger til `0` på nye filer. Sammenligninger mot `0` ville derfor sluttet å matche, og `?? 0` bevarer den gamle oppførselen. Trenger du egentlig å finne filer som ikke er lastet opp ennå, er `state === undefined` et bedre uttrykk for det.
 
 Disse gir varsel:
 
@@ -205,6 +208,7 @@ Disse gir varsel:
 | `jkl-file-input--has-files` utenfor en selektor                  | Klassen er fjernet. Bruk `:has(.jkl-file)` i CSS.                                    |
 | `jkl-file-input__dropzone` i en fil med `data-track`             | `data-track-*` settes nå bare på filvelgeren.                                        |
 | `upload` importert fra `@fremtind/jokul` / `/file-input`         | Gir `null` for svar som ikke er JSON, og `Error` med HTTP-status ved serverfeil.     |
+| `.uploadProgress` lest på andre måter enn sammenligning mot `0`  | Feltet er valgfritt. Bruk `uploadProgress ?? 0` der du trenger et tall.               |
 
 ---
 

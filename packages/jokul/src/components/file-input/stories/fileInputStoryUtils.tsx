@@ -17,7 +17,7 @@ export const createUploadedFile = (
 ): UploadedFile => {
     const file = new window.File(["x".repeat(3_490_000)], name, { type });
     mockFiles.add(file);
-    return { file, state, uploadProgress: 0 };
+    return { file, state };
 };
 
 export const createUploadedFiles = (names: string[]): UploadedFile[] =>
@@ -115,7 +115,6 @@ export const eksempelfiler = {
 const tilUploadedFile = ({ navn, type = "", state, file }: Fil) => ({
     file: file ?? new window.File([], navn, { type }),
     state,
-    uploadProgress: 0,
 });
 
 const fraUploadedFile = ({ file, state, validation }: UploadedFile): Fil => ({

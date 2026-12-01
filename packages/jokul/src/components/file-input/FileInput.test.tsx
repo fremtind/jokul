@@ -160,7 +160,6 @@ describe("FileInput", () => {
         const file: UploadedFile = {
             file: new window.File(["a"], "a.png", { type: "image/png" }),
             state: undefined,
-            uploadProgress: 0,
         };
         const { getByText, rerender } = setup(
             <FileInput legend="Vedlegg" onChange={onChange} value={[]} />,
@@ -189,7 +188,6 @@ describe("FileInput", () => {
         const createFile = (name: string): UploadedFile => ({
             file: new window.File(["a"], name, { type: "text/plain" }),
             state: undefined,
-            uploadProgress: 0,
         });
         const Wrapper = () => {
             const [value, setValue] = useState([

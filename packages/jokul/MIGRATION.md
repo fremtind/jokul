@@ -80,6 +80,35 @@ Svaret tolkes nå av nettleseren med `responseType = "json"`. Et svar som ikke e
   }
 ```
 
+#### `uploadProgress` er valgfri, og settes ikke lenger til `0` på nye filer
+
+> **Codemoden skriver om sammenligninger mot `0` automatisk**, og varsler om andre lesinger av feltet.
+
+`uploadProgress` på `UploadedFile` var påkrevd `number`, og `FileInput` satte den til `0` på filer brukeren la til. Feltet er nå valgfritt, og `FileInput` setter det ikke. En fil som nettopp er lagt til har derfor `uploadProgress: undefined`.
+
+Hensikten er at ukjent fremdrift skal kunne uttrykkes. `upload()` kaller nemlig ikke `progress`-callbacken i det hele tatt hvis nettleseren ikke kjenner størrelsen på opplastingen. Tidligere sto fremdriftslinjen da frosset på 0 %. Nå viser `File` en linje som glir frem og tilbake så lenge verdien mangler.
+
+Dette er en stille endring i oppførsel: koden kompilerer som før, men en sammenligning mot `0` slutter å matche.
+
+```diff
+  // Finner filer som ikke er lastet opp ennå
+- const nye = filer.filter((f) => f.state === undefined && f.uploadProgress === 0);
++ const nye = filer.filter((f) => f.state === undefined);
+```
+
+Trenger du et tall, bruk `?? 0`. Det er også det codemoden gjør, siden den ikke kan vite hva sammenligningen betyr hos deg:
+
+```diff
+- <ProgressBar aria-valuenow={fil.uploadProgress} />
++ <ProgressBar aria-valuenow={fil.uploadProgress ?? 0} />
+```
+
+Vil du i stedet ha ubestemt fremdrift mens opplastingen pågår, lar du verdien være `undefined` til `progress`-callbacken kommer, og sender den rett til `File`:
+
+```tsx
+<File {...props} state="loading" uploadProgress={fil.uploadProgress} />
+```
+
 ## Jøkul 6.0
 
 ### `DateInput` bygger på native `<input type="date">`

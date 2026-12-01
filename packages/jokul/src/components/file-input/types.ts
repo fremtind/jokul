@@ -12,7 +12,11 @@ export interface UploadedFile {
     file: File;
     validation?: UploadedFileValidation;
     state: FileProps["state"];
-    uploadProgress: number;
+    /**
+     * Fremdrift for opplastingen i prosent (0–100). Utelat verdien når fremdriften er
+     * ukjent. Send den videre til `File` for å vise fremdriften for brukeren.
+     */
+    uploadProgress?: number;
 }
 
 export interface FileInputProps extends Omit<FieldGroupProps, "onChange"> {

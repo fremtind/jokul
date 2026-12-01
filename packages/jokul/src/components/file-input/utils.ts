@@ -3,7 +3,10 @@
  *
  * @param {string} url Endepunktet som skal lastes opp til
  * @param {FormData} data FormData med filen som skal lastes opp
- * @param progress Callback som blir kalt med oppdatert progresjon (0–100)
+ * @param progress Callback som blir kalt med oppdatert progresjon (0–100). Den kalles
+ * ikke i det hele tatt hvis nettleseren ikke kjenner størrelsen på opplastingen. La
+ * `uploadProgress` være `undefined` til callbacken kommer, så viser `File` ubestemt
+ * fremdrift i stedet for å stå på en verdi som aldri oppdateres.
  * @param {Record<string, string>} headers Eventuelle headers som skal sendes
  * med opplasingen. Her kan du f.eks. sende med CSRF-verdier.
  * @param {AbortSignal} signal Avbryter opplastingen når signalet utløses

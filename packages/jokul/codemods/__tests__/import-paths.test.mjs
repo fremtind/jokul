@@ -1068,6 +1068,64 @@ test("replaces jkl-file-input--has-files selector with :has()", () => {
     );
 });
 
+test("guards uploadProgress comparisons against 0", () => {
+    const source = `import type { UploadedFile } from "@fremtind/jokul/file-input";
+const fresh = (f: UploadedFile) => f.state === undefined && f.uploadProgress === 0;
+const started = ({ uploadProgress }: UploadedFile) => uploadProgress !== 0;
+`;
+    const result = transformImportPaths(source, "src/App.tsx");
+
+    assert.equal(
+        result.text.includes("(f.uploadProgress ?? 0) === 0"),
+        true,
+        result.text,
+    );
+    assert.equal(
+        result.text.includes("(uploadProgress ?? 0) !== 0"),
+        true,
+        result.text,
+    );
+});
+
+test("leaves already guarded uploadProgress comparisons alone", () => {
+    const source = `import type { UploadedFile } from "@fremtind/jokul/file-input";
+const fresh = (f: UploadedFile) => (f.uploadProgress ?? 0) === 0;
+`;
+    const result = transformImportPaths(source, "src/App.tsx");
+
+    assert.equal(result.text, source);
+    assert.equal(
+        result.warnings.some((w) => w.includes("uploadProgress")),
+        false,
+    );
+});
+
+test("does not touch uploadProgress written as a value", () => {
+    const source = `import type { UploadedFile } from "@fremtind/jokul/file-input";
+const file: UploadedFile = { file, state: undefined, uploadProgress: 0 };
+const el = <File uploadProgress={0} />;
+`;
+    const result = transformImportPaths(source, "src/App.tsx");
+
+    assert.equal(result.text, source);
+    assert.equal(
+        result.warnings.some((w) => w.includes("uploadProgress")),
+        false,
+    );
+});
+
+test("warns about uploadProgress reads it cannot rewrite", () => {
+    const source = `import type { UploadedFile } from "@fremtind/jokul/file-input";
+const pct = (f: UploadedFile) => Math.round(f.uploadProgress);
+`;
+    const result = transformImportPaths(source, "src/App.tsx");
+
+    assert.equal(
+        result.warnings.some((w) => w.includes("uploadProgress")),
+        true,
+    );
+});
+
 test("warns about removed FileInput APIs", () => {
     const source = `import { upload } from "@fremtind/jokul/file-input";
 import type { HandleFiles } from "somewhere";

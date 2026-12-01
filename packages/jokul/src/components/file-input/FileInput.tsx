@@ -83,7 +83,6 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                             accept,
                             maxSizeBytes,
                         ),
-                        uploadProgress: 0,
                     })),
             );
 

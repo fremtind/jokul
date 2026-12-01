@@ -9,12 +9,15 @@
 //     React.ChangeEvent<HTMLInputElement> | React.DragEvent<HTMLDivElement> →
 //     React.ChangeEvent<HTMLInputElement>
 //   - .jkl-file-input--has-files → .jkl-file-input:has(.jkl-file)
+//   - uploadProgress === 0 → (uploadProgress ?? 0) === 0, siden FileInput ikke
+//     lenger setter 0 på nye filer
 //
 // Manuell oppfølging (varsler):
 //   - HandleFiles er fjernet
 //   - jkl-file-input--has-files brukt utenfor en CSS-selektor
 //   - data-track-* settes bare på filvelgeren, ikke dropsonen
 //   - upload() gir null for svar som ikke er JSON, og kaster Error med HTTP-status
+//   - uploadProgress lest på andre måter enn sammenligning med 0
 
 const FILE_INPUT_TAG_START = /<\s*FileInput\b/g;
 
@@ -152,6 +155,17 @@ const UPLOAD_IMPORT =
 
 const USES_FILE_INPUT = /\b(?:FileInput|UploadedFile)\b|jkl-file-input/;
 
+// FileInput seeder ikke lenger `uploadProgress: 0`, så feltet er `undefined` på nye
+// filer. En sammenligning mot 0 ville dermed slutte å matche. `?? 0` bevarer den
+// gamle oppførselen. Transformen er idempotent: etter omskrivingen følges
+// `uploadProgress` av `?? 0`, som mønsteret ikke treffer.
+const UPLOAD_PROGRESS_ZERO_COMPARISON =
+    /\b((?:[\w$]+(?:\.[\w$]+)*\.)?uploadProgress)\s*(===|!==|==|!=)\s*0\b/g;
+
+// Lesinger vi ikke kan skrive om trygt. Hopper over `?? 0` (allerede migrert),
+// tilordning (`=` som ikke er `==`) og objektnøkler.
+const UPLOAD_PROGRESS_READ = /\.uploadProgress\b(?!\s*(?:\?\?\s*0|=(?!=)|:))/;
+
 export function applyFileInputTransforms(text) {
     let next = text;
     let count = 0;
@@ -179,6 +193,16 @@ export function applyFileInputTransforms(text) {
         return ".jkl-file-input:has(.jkl-file)";
     });
 
+    if (USES_FILE_INPUT.test(next)) {
+        next = next.replace(
+            UPLOAD_PROGRESS_ZERO_COMPARISON,
+            (_, expression, operator) => {
+                count += 1;
+                return `(${expression} ?? 0) ${operator} 0`;
+            },
+        );
+    }
+
     const warnings = [];
 
     if (/\bHandleFiles\b/.test(next)) {
@@ -202,6 +226,12 @@ export function applyFileInputTransforms(text) {
     if (UPLOAD_IMPORT.test(next)) {
         warnings.push(
             "Manuell vurdering: `upload()` gir nå `null` for svar som ikke er gyldig JSON, og kaster `Error` med HTTP-status i meldingen i stedet for `statusText`.",
+        );
+    }
+
+    if (USES_FILE_INPUT.test(next) && UPLOAD_PROGRESS_READ.test(next)) {
+        warnings.push(
+            "Manuell vurdering: `uploadProgress` på `UploadedFile` er nå valgfri, og `FileInput` setter den ikke lenger til `0` på nye filer. Bruk `uploadProgress ?? 0` der du trenger et tall, eller `state === undefined` for å finne filer som ikke er lastet opp ennå.",
         );
     }
 
