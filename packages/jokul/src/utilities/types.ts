@@ -7,7 +7,27 @@ export interface DataTestAutoId {
     "data-testautoid"?: string;
 }
 
-export const BRANDS = ["dnb", "eika", "sparebank1", "fremtind"] as const;
+export const BRANDS = [
+    "dnb",
+    "eika",
+    "sparebank1",
+    "fremtind",
+    "aurskog",
+    "bien",
+    "haugesund",
+    "melhus",
+    "odal",
+    "oppdal",
+    "penni",
+    "roros",
+    "rogaland",
+    "skagerak",
+    "skudenes",
+    "sparebanken-nordafor",
+    "tinde",
+    "trogstad",
+    "trondelag",
+] as const;
 export type Brand = (typeof BRANDS)[number];
 
 export const SIZES = ["small", "medium", "large"] as const;
