@@ -19,14 +19,21 @@ export function validateFileInputFiles(
     const isValidFormat =
         tokens.length === 0 ||
         tokens.some((token) => {
+            // Nettleseren godtar ikke `*` eller `*/*`, men de har betydd «alle
+            // filtyper» her tidligere, og brukes fortsatt av forbrukere.
+            if (token === "*" || token === "*/*") {
+                return true;
+            }
             if (token.endsWith("/*")) {
                 return fileType.startsWith(token.slice(0, -1));
             }
             if (token.includes("/")) {
                 return fileType === token;
             }
+            // `*.pdf` er en vanlig skrivefeil for `.pdf`
+            const extension = token.startsWith("*") ? token.slice(1) : token;
             return fileName.endsWith(
-                token.startsWith(".") ? token : `.${token}`,
+                extension.startsWith(".") ? extension : `.${extension}`,
             );
         });
 
