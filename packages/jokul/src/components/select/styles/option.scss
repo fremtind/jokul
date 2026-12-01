@@ -34,12 +34,12 @@
         }
 
         &[aria-selected="true"]::before {
-            --icon-color: var(--jkl-color-background-contrast);
+            --icon-color: var(--jkl-color-text-accent);
             content: "check" / "";
         }
 
         &[data-multiple] {
-            --icon-color: var(--jkl-color-background-contrast);
+            --icon-color: var(--jkl-color-text-accent);
 
             &::before {
                 content: "check_box_outline_blank" / "";
