@@ -44,9 +44,11 @@
  *      find-release-tag.mjs).
  *   4. Pusher grenen hvis --push er satt.
  *
- * Registerendringen skal committes på main via en vanlig PR. Begge scriptene
- * leser registeret fra main, så den nye grenen trenger ingen egen kopi og
- * endringen skal ikke backportes. Men PR-en må være merget før grenen
+ * Registerendringen skal committes på main via en vanlig PR. Ingen av scriptene
+ * leser registeret fra vedlikeholdsgrenene — find-release-tag.mjs henter det
+ * fra main, og find-backport-targets.mjs kjører bare fra PR-er mot main — så
+ * den nye grenen trenger ingen egen kopi og endringen skal ikke backportes.
+ * Men PR-en må være merget før grenen
  * publiserer, ellers brukes version-N som npm-tag selv om grenen skal være
  * latest.
  *
