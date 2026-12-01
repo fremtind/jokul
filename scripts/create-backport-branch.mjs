@@ -154,8 +154,9 @@ major ??= refMajor;
 if (!/^[0-9]+$/.test(major)) {
     fail(USAGE);
 }
-// Rulesettene i GitHub (review, tester, merge-kø) matcher `jokul-[0-9].x`
-if (Number(major) > 9) {
+// Rulesettene i GitHub (review, tester, merge-kø) matcher `jokul-[0-9].x`, så
+// grennavnet må ha nøyaktig ett siffer — også `07` faller utenfor
+if (major.length > 1) {
     fail(
         `Rulesettene dekker bare jokul-[0-9].x. Utvid mønsteret i GitHub før du lager jokul-${major}.x.`,
     );
@@ -281,7 +282,11 @@ try {
         git(["push", "-u", "origin", branch], worktree);
         console.log(`Pushet ${branch} til origin.`);
     } else {
-        console.log(`Opprettet ${branch} lokalt. Bruk --push for å pushe.`);
+        // --push kan ikke brukes i etterkant: en ny kjøring stopper på at
+        // grenen allerede finnes
+        console.log(
+            `Opprettet ${branch} lokalt. Push den med \`git push -u origin ${branch}\`.`,
+        );
     }
     completed = true;
 } finally {
