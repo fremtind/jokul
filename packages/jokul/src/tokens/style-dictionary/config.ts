@@ -1,5 +1,6 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import type { Config } from "style-dictionary/types";
+import { isThemeName } from "../../theme/utils.js";
 import type { Brand } from "../../utilities/types.js";
 
 export const PREFIX = "jkl";
@@ -85,9 +86,19 @@ export const jokulTokens: Config = {
  * komplett, brand-spesifikt fargesett basert på base tokens og brand tokens.
  */
 export function createBrandConfig(brand: Brand): Config {
+    const typographySource = `src/tokens/brands/typography.${brand}.tokens.json`;
+    const typography = existsSync(typographySource)
+        ? JSON.parse(readFileSync(typographySource, "utf8"))
+        : undefined;
+    // Eika-banktemaene deler foreløpig Eikas fontfiler for å unngå duplisering.
+    const fontsFrom =
+        typography?.$extensions?.["no.fremtind.jokul"]?.fontsFrom ?? brand;
+    if (!isThemeName(fontsFrom)) {
+        throw new Error(`Ugyldig fontsFrom i ${typographySource}.`);
+    }
     const brandSources = [
         `src/tokens/brands/color.${brand}.tokens.json`,
-        `src/tokens/brands/typography.${brand}.tokens.json`,
+        typographySource,
     ].filter((source) => existsSync(source));
 
     return {
@@ -114,7 +125,7 @@ export function createBrandConfig(brand: Brand): Config {
                             selector: `[data-brand="${brand}"]`,
                             // Relativt fra buildPath ovenfor til src/styles/theme/_fonts.scss
                             baseFontsModule: "../../fonts",
-                            webfontsSubdir: `brands/${brand}`,
+                            webfontsSubdir: `brands/${fontsFrom}`,
                             webfontsVarName: `webfonts-dir-${brand}`,
                         },
                     },
