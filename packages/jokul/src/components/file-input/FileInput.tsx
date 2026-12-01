@@ -1,7 +1,8 @@
 import clsx from "clsx";
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import React, { forwardRef, useEffect, useMemo, useRef } from "react";
 import { FieldGroup } from "../../components/input-group/FieldGroup.js";
 import { formatBytes } from "../../utilities/formatters/bytes/formatBytes.js";
+import { mergeRefs } from "../../utilities/mergeRefs.js";
 import { Dropzone } from "./internal/Dropzone.js";
 import { Input } from "./internal/Input.js";
 import { FileInputContextProvider } from "./internal/fileInputContext.js";
@@ -26,7 +27,9 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
         } = props;
 
         const inputRef = useRef<HTMLInputElement>(null);
-        useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
+        // Må være stabil, ellers kalles en callback-ref fra forbrukeren med null og
+        // elementet på nytt ved hver rendring.
+        const mergedRef = useMemo(() => mergeRefs(inputRef, ref), [ref]);
 
         // Når en fil fjernes forsvinner knappen som hadde fokus. Flytt fokus til
         // filvelgeren så brukeren ikke havner på toppen av siden.
@@ -98,7 +101,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                                     multiple={multiple}
                                     trackingProps={trackingProps}
                                     variant={variant}
-                                    ref={inputRef}
+                                    ref={mergedRef}
                                 />
                             </div>
                         </Dropzone>
@@ -161,7 +164,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                                 multiple={multiple}
                                 trackingProps={trackingProps}
                                 variant={variant}
-                                ref={inputRef}
+                                ref={mergedRef}
                             />
                         </div>
                     </Dropzone>
