@@ -1,0 +1,86 @@
+{
+    "$schema": "https://jokul.fremtind.no/schemas/v1/typography-tokens.schema.json",
+    "version": "1",
+    "font": {
+        "face": {
+            "regular": {
+                "type": "brandFontFace",
+                "value": {
+                    "family": "Fremtind Sans Text",
+                    "weight": 400,
+                    "style": "normal",
+                    "fileName": "FremtindSansText-Regular.woff2"
+                }
+            },
+            "italic": {
+                "type": "brandFontFace",
+                "value": {
+                    "family": "Fremtind Sans Text",
+                    "weight": 400,
+                    "style": "italic",
+                    "fileName": "FremtindSansText-Italic.woff2"
+                }
+            },
+            "bold": {
+                "type": "brandFontFace",
+                "value": {
+                    "family": "Fremtind Sans Text",
+                    "weight": 700,
+                    "style": "normal",
+                    "fileName": "FremtindSansText-Bold.woff2"
+                }
+            },
+            "bold-italic": {
+                "type": "brandFontFace",
+                "value": {
+                    "family": "Fremtind Sans Text",
+                    "weight": 700,
+                    "style": "italic",
+                    "fileName": "FremtindSansText-BoldItalic.woff2"
+                }
+            },
+            "display": {
+                "type": "brandFontFace",
+                "value": {
+                    "family": "Fremtind Sans",
+                    "weight": 700,
+                    "style": "normal",
+                    "fileName": "FremtindSans-Bold.woff2"
+                }
+            },
+            "display-italic": {
+                "type": "brandFontFace",
+                "value": {
+                    "family": "Fremtind Sans",
+                    "weight": 700,
+                    "style": "italic",
+                    "fileName": "FremtindSans-BoldItalic.woff2"
+                }
+            }
+        },
+        "family": {
+            "regular": {
+                "type": "fontFamily",
+                "value": "'Fremtind Sans Text', sans-serif"
+            },
+            "display": {
+                "type": "fontFamily",
+                "value": "'Fremtind Sans', sans-serif"
+            },
+            "mono": {
+                "type": "fontFamily",
+                "value": "monospace"
+            }
+        },
+        "weight": {
+            "normal": {
+                "type": "fontWeight",
+                "value": 400
+            },
+            "bold": {
+                "type": "fontWeight",
+                "value": 700
+            }
+        }
+    }
+}
