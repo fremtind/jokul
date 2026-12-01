@@ -122,7 +122,7 @@
             "value": {
                 "fontSize": "{font.size.7}",
                 "lineHeight": "{lineHeight.tight}",
-                "fontWeight": "{font.weight.normal}",
+                "fontWeight": "{font.weight.bold}",
                 "fontFamily": "{font.family.display}"
             }
         },
@@ -130,7 +130,7 @@
             "value": {
                 "fontSize": "{font.size.6}",
                 "lineHeight": "{lineHeight.tight}",
-                "fontWeight": "{font.weight.normal}",
+                "fontWeight": "{font.weight.bold}",
                 "fontFamily": "{font.family.display}"
             }
         },
@@ -138,7 +138,7 @@
             "value": {
                 "fontSize": "{font.size.5}",
                 "lineHeight": "{lineHeight.tight}",
-                "fontWeight": "{font.weight.normal}",
+                "fontWeight": "{font.weight.bold}",
                 "fontFamily": "{font.family.regular}"
             }
         },
