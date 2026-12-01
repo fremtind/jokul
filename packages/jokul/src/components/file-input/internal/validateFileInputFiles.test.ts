@@ -96,4 +96,19 @@ describe("validateFileInputFiles", () => {
         );
         expect(validateFileInputFiles(pdf, "df")?.type).toBe("WRONG_TYPE");
     });
+
+    it("should accept every file type for the legacy wildcards", () => {
+        const file = new File(["a"], "test.txt", { type: "text/plain" });
+
+        expect(validateFileInputFiles(file, "*")).toBeUndefined();
+        expect(validateFileInputFiles(file, "*/*")).toBeUndefined();
+    });
+
+    it("should treat a leading asterisk in an extension as a typo", () => {
+        const pdf = new File(["a"], "søknad.pdf", { type: "application/pdf" });
+        const txt = new File(["a"], "test.txt", { type: "text/plain" });
+
+        expect(validateFileInputFiles(pdf, "*.pdf")).toBeUndefined();
+        expect(validateFileInputFiles(txt, "*.pdf")?.type).toBe("WRONG_TYPE");
+    });
 });
