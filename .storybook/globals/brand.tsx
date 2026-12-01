@@ -10,6 +10,7 @@ const brandTitles: Record<Brand, string> = {
     dnb: "DNB",
     eika: "Eika",
     sparebank1: "SpareBank 1",
+    fremtind: "Fremtind",
 };
 
 export const brands = BRANDS.map((brand) => ({

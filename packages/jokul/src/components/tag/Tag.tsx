@@ -44,7 +44,7 @@ export const Tag = ({
     <span
         {...rest}
         className={clsx("jkl-tag", className)}
-        data-color={variant}
+        data-color={variant !== "neutral" ? variant : undefined}
         data-track-component-name={COMPONENT_NAMES.Tag}
         data-track-id={
             trackingProps?.id ??

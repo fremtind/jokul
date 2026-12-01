@@ -4,12 +4,16 @@
 .jkl-tag {
     --padding: var(--jkl-unit-02) var(--jkl-unit-10);
     --gap: var(--jkl-unit-05);
-    --background-color: var(--jkl-color-background-container-accent);
+    --background-color: var(--jkl-color-background-container);
     --text-color: var(--jkl-color-text-accent);
     --border-color: var(--jkl-color-border-subdued);
 
     @include jkl.text-style("text-small") {
         font-weight: jkl.$font-weight-bold;
+    }
+
+    &[data-color] {
+        --background-color: var(--jkl-color-background-container-accent);
     }
 
     background-color: var(--background-color);
