@@ -1,0 +1,1 @@
+import{r,j as e}from"./iframe-CgUzYC2H.js";import{I as t}from"./InputPanel-C9ffabwG.js";const n=r.forwardRef(function(o,a){return e.jsx(t,{...o,type:"radio",ref:a})});n.__docgenInfo={description:"",methods:[],displayName:"RadioPanel"};export{n as R};
