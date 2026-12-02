@@ -35,19 +35,17 @@ function PreviewPageAside() {
     const { name: themeName } = draft;
 
     return (
-        <Card as="aside" padding="l">
-            <Flex direction="column" gap="24">
-                <Title as="h1" size="m">
-                    {themeName
-                        ? `Forhåndsvisning av tema for ${themeName}`
-                        : "Forhåndsvisning av tema"}
-                </Title>
-                <Text>
-                    Dette er en visning av hvordan merkevaren deres vil
-                    representeres i Fremtinds designsystem, Jøkul.
-                </Text>
-            </Flex>
-        </Card>
+        <Flex direction="column" gap="24">
+            <Title as="h1" size="m">
+                {themeName
+                    ? `Forhåndsvisning av tema for ${themeName}`
+                    : "Forhåndsvisning av tema"}
+            </Title>
+            <Text>
+                Dette er en visning av hvordan merkevaren deres vil
+                representeres i Fremtinds designsystem, Jøkul.
+            </Text>
+        </Flex>
     );
 }
 
