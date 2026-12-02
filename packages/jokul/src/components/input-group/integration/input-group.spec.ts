@@ -24,6 +24,13 @@ test("renders correctly", async () => {
     await helper.snapshots({ focusElement: ".jkl-text-input__input" });
 });
 
+test("renders support label correctly", async () => {
+    await helper.open();
+
+    // SupportLabelExample er det andre DevExample-et i development/Example.tsx
+    await helper.snapshots({ exampleIndex: 1 });
+});
+
 test("axe", async ({ axe }) => {
     await helper.open();
 
