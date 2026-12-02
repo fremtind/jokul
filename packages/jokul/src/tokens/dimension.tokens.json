@@ -62,6 +62,7 @@
             "s": { "value": "0.5rem" },
             "m": { "value": "0.75rem" },
             "l": { "value": "1rem" },
+            "xl": { "value": "1.5rem" },
             "full": { "value": "9999px" }
         }
     },
