@@ -119,16 +119,26 @@ export class TestHelper {
         return this;
     }
 
-    async setSize(value: "small" | "medium" | "large") {
-        await this._page
+    /**
+     * Hvert DevExample har egen tilstand for tema og størrelse, så knappene
+     * må scopes til eksempelet som skal endres.
+     */
+    private example(exampleIndex = 0) {
+        return this._page
+            .locator(".jkl-portal-component-example")
+            .nth(exampleIndex);
+    }
+
+    async setSize(value: "small" | "medium" | "large", exampleIndex = 0) {
+        await this.example(exampleIndex)
             .getByTestId(`size-${value}`)
             .first()
             .check({ force: true });
         return this;
     }
 
-    async setTheme(value: "light" | "dark") {
-        await this._page
+    async setTheme(value: "light" | "dark", exampleIndex = 0) {
+        await this.example(exampleIndex)
             .getByTestId(`theme-${value}`)
             .first()
             .check({ force: true });
@@ -222,12 +232,13 @@ export class TestHelper {
         name: string,
         selector?: string,
         selectorPadding = 0,
+        exampleIndex = 0,
     ) {
         await this._page.evaluate(() => document.fonts.ready);
 
-        const locator = this._page
-            .locator(selector || "[data-testid='component-example']")
-            .first();
+        const locator = selector
+            ? this._page.locator(selector).first()
+            : this.example(exampleIndex).getByTestId("component-example");
         const box = await locator.boundingBox();
 
         if (!box) {
@@ -284,11 +295,14 @@ export class TestHelper {
         selector,
         selectorPadding,
         focusElement,
+        exampleIndex = 0,
     }: {
         before?: () => Promise<any>;
         after?: () => Promise<any>;
         selector?: string;
         selectorPadding?: number;
+        /** Indeks til DevExample-et som skal snapshottes når siden har flere */
+        exampleIndex?: number;
         focusElement?:
             | string
             | {
@@ -296,10 +310,10 @@ export class TestHelper {
                   outline?: string;
               };
     } = {}) {
-        await this.setSize("medium");
-        await this.setTheme("light");
+        await this.setSize("medium", exampleIndex);
+        await this.setTheme("light", exampleIndex);
         await before?.();
-        await this.snapshot("default", selector, selectorPadding);
+        await this.snapshot("default", selector, selectorPadding, exampleIndex);
         if (focusElement) {
             const focusTarget =
                 typeof focusElement === "string"
@@ -314,22 +328,37 @@ export class TestHelper {
         }
         await after?.();
 
-        await this.setSize("medium");
-        await this.setTheme("dark");
+        await this.setSize("medium", exampleIndex);
+        await this.setTheme("dark", exampleIndex);
         await before?.();
-        await this.snapshot("default-dark", selector, selectorPadding);
+        await this.snapshot(
+            "default-dark",
+            selector,
+            selectorPadding,
+            exampleIndex,
+        );
         await after?.();
 
-        await this.setSize("small");
-        await this.setTheme("light");
+        await this.setSize("small", exampleIndex);
+        await this.setTheme("light", exampleIndex);
         await before?.();
-        await this.snapshot("compact-light", selector, selectorPadding);
+        await this.snapshot(
+            "compact-light",
+            selector,
+            selectorPadding,
+            exampleIndex,
+        );
         await after?.();
 
-        await this.setSize("small");
-        await this.setTheme("dark");
+        await this.setSize("small", exampleIndex);
+        await this.setTheme("dark", exampleIndex);
         await before?.();
-        await this.snapshot("compact-dark", selector, selectorPadding);
+        await this.snapshot(
+            "compact-dark",
+            selector,
+            selectorPadding,
+            exampleIndex,
+        );
         await after?.();
     }
 }
