@@ -47,7 +47,9 @@ export const SupportLabel: FC<SupportLabelProps> = ({
             className={componentClassName}
             data-color={isHelp ? undefined : labelType}
         >
-            <Icon className="jkl-form-support-label__icon" />
+            <Icon
+                className={isHelp ? undefined : "jkl-form-support-label__icon"}
+            />
             {errorLabel || helpLabel || label}
         </Text>
     );
