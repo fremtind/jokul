@@ -1,5 +1,60 @@
 # Change Log
 
+## 6.1.0-next.8
+
+### Minor Changes
+
+- baa326e: Legger til `--jkl-border-radius-xl`. Bruker du Tailwind med Jøkul, kan du bruke `rounded-xl`.
+
+  Se [#6933](https://github.com/fremtind/jokul/issues/6933).
+
+- 7ea45b4: `FileInput` har fått ny prop `fileVariant` ("list" | "card") som styrer hvordan opplastede `File`-komponenter vises. `variant` på den enkelte `File` overstyrer valget.
+- 7e7752a: Forenkler `TextArea`. Høyden styres nå av CSS-variabelen `--rows`, og fokus-state og JavaScript-måling av høyde er fjernet fra `BaseTextArea`. Klassene `jkl-text-area__text-area--N-rows` er fjernet.
+
+  `autoExpand` bruker nå `field-sizing: content` og er en progressiv forbedring. I nettlesere uten støtte for `field-sizing` utvides ikke feltet automatisk. Det beholder høyden fra `rows`, og lang tekst kan scrolles som i et vanlig tekstfelt.
+
+- 6bb3b59: Legger til CLI-verktøy for generering av fargepalett
+- 998930a: Legger til lyse temaer for 15 banker i Eika-gruppen.
+- 269b05b: Nytt fargetema og fonter for Fremtind
+
+  Nytt fargespor "fremtind" er lagt inn, med font og farger fra den nye profilen. Det er også gjort noen små endringer i fargeroller brukt i `Tag` og `Toast` for å holde de nøytrale variantene nøytrale i alle fargespor.
+
+- 892ba3b: `ProgressBar` kan vise ukjent fremdrift. Utelat `aria-valuenow`, så glir et stykke av linjen frem og tilbake. Brukere som har slått på redusert bevegelse, ser en stiplet linje i stedet.
+
+  `ProgressBar` er heller ikke lenger et tabstopp. Den er ikke interaktiv, og skjermlesere finner den uten å fokusere den.
+
+- 4c71001: `FileInput` viser nå maks filstørrelse som en del av `description`, i stedet for under opplastingsknappen. Eksisterende `description` beholdes og får maks filstørrelse lagt til etter seg.
+- 87d3809: Legger til funksjonalitet for å generere fargepaletter for Jøkul, lik den brukt i temabyggeren i portalen.
+
+### Patch Changes
+
+- 8f8b7e9: (Intern funksjonalitet) Bedre håndtering av fargetokens ved bygg av Jøkul
+
+  Legger til en preprosessor som lar oss referere til andre fargetokens i definisjonsfilene, slik at vi enkelt kan bruke samme verdi flere steder.
+
+- 753c1a2: FileInput og File: dra-og-slipp ignoreres når feltet er deaktivert, og med `multiple={false}` brukes bare første fil. Markeringen blinker ikke lenger når pekeren går over innholdet i dropsonen. `accept` valideres etter reglene i HTML-spesifikasjonen, men jokertegn som `*` og `*.pdf` godtas fortsatt. `ref` på `FileInput` peker nå alltid på filvelgeren, og er stabil mellom rendringer. Skjermlesere får beskjed om antall valgte filer, og fokus flyttes til filvelgeren når en fil fjernes. Feilmeldingen på en fil er koblet til fjern-knappen. Forhåndsvisninger av bilder lekker ikke lenger minne, og slipp-hintet skjules på touch-enheter.
+- 4e31774: Sørger for at feilmeldinger på skjemafelter får riktig bakgrunnsfarge etter siste endringer i fargeroller.
+- 3d485a5: Fikser en feil i `SupportLabel` der klassenavn kunne ende opp med å bli satt på et React-Fragment, noe som ga forstyrrende feilmeldinger i tester og dev tools.
+- 8371c39: Oppdaterte funksjonsfarger
+
+  Funksjonsfargene (info, error, etc) er oppdatert for å gi bedre kontraster og for å fungere mer som de andre fargerollene i systemet.
+
+- a65854a: Legger til forhåndsvisning av tema for SpareBank 1 i Storybook
+- 3004e73: Legger til definisjon av formatet for overlevering av temainformasjon fra f.eks. temabyggeren.
+- 0b926fd: Image: fiks timer-lekkasje i `useImageLoadingStatus`
+
+  Hooken pollet `img.complete` hvert 50. ms uten å returnere en cleanup-funksjon, så timeren overlevde unmount. I testmiljøer der bilder aldri lastes (happy-dom, jsdom) pollet den i det uendelige, og når miljøet ble revet ned fyrte neste tick mot et `window` som ikke fantes lenger. Resultatet var en uhåndtert `ReferenceError` som ga rød testkjøring selv om alle tester bestod — flaky, siden den avhenger av om timeren treffer tidsvinduet etter nedriving.
+
+  Pollingen er erstattet med `load`- og `error`-lyttere som ryddes opp ved unmount. `complete`-sjekken beholdes for bilder som allerede ligger i cache.
+
+- 9743f85: Legg til JSON-schema for tokens brukt i Jøkul-tema
+- 1f45686: Expander kan nå nås med tastatur når den brukes uten ExpandablePanel. Utenfor ExpandablePanel rendres den som `button` i stedet for `summary` (som bare er interaktiv inni en `details`), med `aria-expanded`, hover og synlig fokusring. Inni ExpandablePanel er den uendret.
+- 7531874: Lar Tailwind v4-klassen `font-bold` bruke Jøkuls fontvektvariabel slik at den følger `data-brand`.
+- c1b0764: Fikser at scroll-containeren hoppet når man fokuserte, skrev i eller forlot en `TextArea` med `autoExpand`. Nettlesere som støtter `field-sizing` lar nå feltet vokse uten at høyden måles i JavaScript.
+- 8a399db: Bruker fargerollen `text.accent` for ikonet i radioknapper og avkrysningsbokser for å sikre bedre kontrast.
+- d32ed06: Mulighet for flere font faces i typografi-tokens, for å støtte fonter med egne filer for italic.
+- bfabe10: Legger til disabled-styling for `Button`. Knapper med `disabled` vises nå med 50 % opacity og musepekeren `not-allowed`.
+
 ## 6.1.0-next.7
 
 ### Minor Changes
