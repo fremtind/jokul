@@ -1,5 +1,41 @@
 # portal
 
+## 1.9.7
+
+### Patch Changes
+
+- a8ab364: Fjerner kontrastkrav for `background.contrast` mot de andre bakgrunnsfargene, ettersom bruksområdene er snevret inn.
+- Updated dependencies [650dd1f]
+- Updated dependencies [2ca8c3f]
+- Updated dependencies [cba03a5]
+- Updated dependencies [708a578]
+- Updated dependencies [393e3e4]
+- Updated dependencies [13ee003]
+- Updated dependencies [12c51f7]
+- Updated dependencies [3233540]
+- Updated dependencies [887f8a4]
+- Updated dependencies [390a6d5]
+- Updated dependencies [ab44e35]
+- Updated dependencies [2cc0711]
+- Updated dependencies [9e41b01]
+- Updated dependencies [7b8fb82]
+- Updated dependencies [5451e28]
+- Updated dependencies [1c55aa8]
+- Updated dependencies [792f7bd]
+- Updated dependencies [d6dc8cb]
+- Updated dependencies [c7d091a]
+- Updated dependencies [d4c83ca]
+- Updated dependencies [a77b4d4]
+- Updated dependencies [cb639b5]
+- Updated dependencies [0975bb8]
+- Updated dependencies [714a19b]
+- Updated dependencies [ee17cb5]
+- Updated dependencies [c55b77a]
+- Updated dependencies [0975bb8]
+- Updated dependencies [9c71775]
+- Updated dependencies [c5059e4]
+  - @fremtind/jokul@6.3.0
+
 ## 1.9.6
 
 ### Patch Changes
