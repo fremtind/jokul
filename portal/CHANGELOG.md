@@ -1,5 +1,13 @@
 # portal
 
+## 1.5.14
+
+### Patch Changes
+
+- Updated dependencies [46b188b]
+- Updated dependencies [9543b22]
+  - @fremtind/jokul@4.7.8
+
 ## 1.5.13
 
 ### Patch Changes
