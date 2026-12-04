@@ -1,0 +1,10 @@
+{
+    "installOn": [
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "portal/package.json",
+        "packages/*/package.json"
+    ],
+    "restartOn": ["portal/next.config.mjs"]
+}

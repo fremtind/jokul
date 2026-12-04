@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pnpm --filter portal sync-assets
+exec pnpm --filter portal exec next dev --webpack --hostname 0.0.0.0 --port "$PORT"

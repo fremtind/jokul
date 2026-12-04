@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+NODE_ENV=production pnpm build
+NODE_ENV=production pnpm build:portal
+[[ -d "portal/.next" ]] || {
+    echo "Forventet bygg mangler i portal/.next" >&2
+    exit 1
+}
+figma make deploy --build-dir "portal/.next"
