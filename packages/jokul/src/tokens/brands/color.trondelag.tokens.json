@@ -1,0 +1,81 @@
+{
+    "$schema": "https://jokul.fremtind.no/schemas/v1/color-tokens.schema.json",
+    "version": "1",
+    "color": {
+        "type": "colorScheme",
+        "@": {
+            "background": {
+                "page": {
+                    "value": {
+                        "light": "#DBF5F2",
+                        "dark": "#DBF5F2"
+                    }
+                },
+                "container": {
+                    "value": {
+                        "light": "#ffffff",
+                        "dark": "#ffffff"
+                    }
+                },
+                "container-accent": {
+                    "value": {
+                        "light": "#E3F5FC",
+                        "dark": "#E3F5FC"
+                    }
+                },
+                "contrast": {
+                    "value": {
+                        "light": "#00383D",
+                        "dark": "#00383D"
+                    }
+                }
+            },
+            "text": {
+                "default": {
+                    "value": {
+                        "light": "#00383D",
+                        "dark": "#00383D"
+                    }
+                },
+                "subdued": {
+                    "value": {
+                        "light": "#5d6060",
+                        "dark": "#5d6060"
+                    }
+                },
+                "accent": {
+                    "value": {
+                        "light": "#000000",
+                        "dark": "#000000"
+                    }
+                },
+                "on-contrast": {
+                    "value": {
+                        "light": "#ffffff",
+                        "dark": "#ffffff"
+                    }
+                }
+            },
+            "border": {
+                "default": {
+                    "value": {
+                        "light": "#5d6060",
+                        "dark": "#5d6060"
+                    }
+                },
+                "subdued": {
+                    "value": {
+                        "light": "#c2c6c6",
+                        "dark": "#c2c6c6"
+                    }
+                },
+                "strong": {
+                    "value": {
+                        "light": "#0b0d0d",
+                        "dark": "#0b0d0d"
+                    }
+                }
+            }
+        }
+    }
+}

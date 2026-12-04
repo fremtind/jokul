@@ -11,6 +11,21 @@ const brandTitles: Record<Brand, string> = {
     eika: "Eika",
     sparebank1: "SpareBank 1",
     fremtind: "Fremtind",
+    aurskog: "Aurskog",
+    bien: "Bien",
+    haugesund: "Haugesund",
+    melhus: "Melhus",
+    odal: "Odal",
+    oppdal: "Oppdal",
+    penni: "Penni",
+    roros: "Røros",
+    rogaland: "Rogaland",
+    skagerak: "Skagerak",
+    skudenes: "Skudenes",
+    "sparebanken-nordafor": "Sparebanken Nordafor",
+    tinde: "Tinde",
+    trogstad: "Trøgstad",
+    trondelag: "Trøndelag",
 };
 
 export const brands = BRANDS.map((brand) => ({
