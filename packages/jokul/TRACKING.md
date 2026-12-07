@@ -33,8 +33,22 @@ Disse `data-track-*`-attributtene dukker opp i DOM-en på alle komponenter:
 
 ### Overstyre defaultene
 
-Alle `data-track-*`-attributtene har fornuftige defaults, og alle kan
-overstyres. Du har to likeverdige måter å gjøre det på.
+Du kan overstyre alle sporingsattributtene.
+
+Tekststrenger og tall i `children` eller `label` brukes som standardverdi for
+`data-track-label` og `data-track-id`. For React-elementer og arrayer settes ingen
+standardverdi. Sett attributtene selv ved behov:
+
+```tsx
+<Card
+    data-track-id="kjop-forsikring"
+    data-track-label="Kjøp forsikring"
+>
+    <Title>Kjøp forsikring</Title>
+    <Text>Finn riktig dekning.</Text>
+</Card>
+```
+
 
 Sett attributtet rett i JSX-en, slik du ville gjort på en komponent
 utenfor Jøkul:

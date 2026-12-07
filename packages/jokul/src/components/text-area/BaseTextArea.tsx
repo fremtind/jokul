@@ -9,7 +9,10 @@ import React, {
 } from "react";
 import { mergeRefs } from "../../utilities/mergeRefs.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import { getCounterValue } from "./counter.js";
 import type { BaseTextAreaProps } from "./types.js";
 
@@ -92,9 +95,9 @@ export const BaseTextArea = forwardRef<HTMLTextAreaElement, BaseTextAreaProps>(
                     {...rest}
                     data-track-component-name={COMPONENT_NAMES.TextArea}
                     data-track-id={
-                        trackingProps?.id ?? (label ? String(label) : undefined)
+                        trackingProps?.id ?? getDefaultTrackingLabel(label)
                     }
-                    data-track-label={label ? String(label) : undefined}
+                    data-track-label={getDefaultTrackingLabel(label)}
                     data-track-rows={rows}
                     data-track-auto-expand={autoExpand}
                     {...getExtraTrackingAttributes(trackingProps?.extra, rest)}

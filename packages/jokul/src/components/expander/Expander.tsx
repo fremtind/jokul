@@ -9,7 +9,10 @@ import type { PolymorphicRef } from "../../utilities/polymorphism/polymorphism.j
 import { ChevronDownIcon } from "../icon/icons/ChevronDownIcon.js";
 import { ChevronUpIcon } from "../icon/index.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import { ExpanderContext } from "./context.js";
 import type {
     ExpandableContext,
@@ -105,9 +108,9 @@ export const Expander = React.forwardRef(function Expander<
             {...rest}
             data-track-component-name={COMPONENT_NAMES.Expander}
             data-track-id={
-                trackingProps?.id ?? (children ? String(children) : undefined)
+                trackingProps?.id ?? getDefaultTrackingLabel(children)
             }
-            data-track-label={children ? String(children) : undefined}
+            data-track-label={getDefaultTrackingLabel(children)}
             data-track-open={isOpen}
             data-track-expand-direction={expandDirection}
             {...getExtraTrackingAttributes(trackingProps?.extra, rest)}

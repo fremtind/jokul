@@ -63,6 +63,8 @@ export const ImageCard: Story = {
         as: "a",
         href: "#",
         "aria-label": "Se forsikringene mine",
+        "data-track-id": "se-forsikringer",
+        "data-track-label": "Se forsikringene mine",
         style: { maxWidth: "420px" },
     },
     render: ({ ...args }) => (
@@ -141,6 +143,8 @@ export const LinkCard: Story = {
         padding: "l",
         asChild: false,
         "aria-label": "Husforsikring",
+        "data-track-id": "husforsikring",
+        "data-track-label": "Husforsikring",
         children: (
             <>
                 <Flex direction="column" gap="none xl">

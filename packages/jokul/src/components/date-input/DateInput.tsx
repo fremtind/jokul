@@ -5,7 +5,10 @@ import { Button } from "../button/index.js";
 import { CalendarIcon } from "../icon/index.js";
 import { InputGroup } from "../input-group/index.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import { Calendar } from "./calendar/Calendar.js";
 import type { DateInputProps } from "./types.js";
 import { toValidBoundary } from "./utils.js";
@@ -163,9 +166,9 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
                             }
                             data-track-id={
                                 trackingProps?.id ??
-                                (label ? String(label) : undefined)
+                                getDefaultTrackingLabel(label)
                             }
-                            data-track-label={label ? String(label) : undefined}
+                            data-track-label={getDefaultTrackingLabel(label)}
                             data-track-min={minValue}
                             data-track-max={maxValue}
                             {...getExtraTrackingAttributes(
