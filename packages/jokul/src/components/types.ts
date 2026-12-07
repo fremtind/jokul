@@ -18,6 +18,15 @@ export type Tracking = {
 };
 
 /**
+ * Bruker tekst og tall som sporingslabel. For annet innhold må labelen settes selv.
+ */
+export function getDefaultTrackingLabel(value: unknown): string | undefined {
+    return typeof value === "string" || typeof value === "number"
+        ? String(value)
+        : undefined;
+}
+
+/**
  * Konverterer en camelCase-streng til kebab-case, f.eks. `campaignName` -> `campaign-name`.
  */
 function toKebabCase(value: string): string {

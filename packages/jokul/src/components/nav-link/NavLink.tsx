@@ -4,7 +4,10 @@ import type { PolymorphicRef } from "../../utilities/polymorphism/polymorphism.j
 import { ArrowRightIcon } from "../icon/icons/ArrowRightIcon.js";
 import { ArrowLeftIcon } from "../icon/index.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { NavLinkProps } from "./types.js";
 
 type LinkComponent = <ElementType extends React.ElementType = "a">(
@@ -39,9 +42,9 @@ export const NavLink = React.forwardRef(function NavLink<
             {...rest}
             data-track-component-name={COMPONENT_NAMES.NavLink}
             data-track-id={
-                trackingProps?.id ?? (children ? String(children) : undefined)
+                trackingProps?.id ?? getDefaultTrackingLabel(children)
             }
-            data-track-label={children ? String(children) : undefined}
+            data-track-label={getDefaultTrackingLabel(children)}
             data-track-active={active}
             data-track-back={back}
             {...getExtraTrackingAttributes(trackingProps?.extra, rest)}

@@ -2,7 +2,10 @@ import clsx from "clsx";
 import React, { forwardRef } from "react";
 import { useId } from "../../hooks/useId/useId.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import { Label } from "./Label.js";
 import { SupportLabel } from "./SupportLabel.js";
 import type { InputGroupProps, InputProps } from "./types.js";
@@ -75,9 +78,9 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(
                 {...rest}
                 data-track-component-name={COMPONENT_NAMES.InputGroup}
                 data-track-id={
-                    trackingProps?.id ?? (label ? String(label) : undefined)
+                    trackingProps?.id ?? getDefaultTrackingLabel(label)
                 }
-                data-track-label={label ? String(label) : undefined}
+                data-track-label={getDefaultTrackingLabel(label)}
                 data-track-inline={inline}
                 {...getExtraTrackingAttributes(trackingProps?.extra, rest)}
             >

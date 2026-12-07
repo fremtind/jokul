@@ -4,7 +4,10 @@ import { SlotComponent } from "../../utilities/polymorphism/SlotComponent.js";
 import type { AsChildProps } from "../../utilities/polymorphism/as-child.js";
 import type { PolymorphicRef } from "../../utilities/polymorphism/polymorphism.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { CardProps } from "./types.js";
 
 type CardComponent = <ElementType extends React.ElementType = "div">(
@@ -33,7 +36,7 @@ export const Card = React.forwardRef(function Card<
     } = props;
 
     const Component = asChild ? SlotComponent : as;
-    const trackingLabel = children ? String(children) : undefined;
+    const trackingLabel = getDefaultTrackingLabel(children);
 
     return (
         <Component

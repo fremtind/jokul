@@ -4,7 +4,10 @@ import { useId } from "../../hooks/useId/useId.js";
 import { useSwipeGesture } from "../../hooks/useSwipeGesture/useSwipeGesture.js";
 import { CheckIcon } from "../icon/icons/CheckIcon.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { ToggleChangeHandler, ToggleSwitchProps } from "./types.js";
 
 export const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(
@@ -70,10 +73,9 @@ export const ToggleSwitch = forwardRef<HTMLButtonElement, ToggleSwitchProps>(
                 {...(buttonProps.disabled ? {} : gestureHandlers)}
                 data-track-component-name={COMPONENT_NAMES.ToggleSwitch}
                 data-track-id={
-                    trackingProps?.id ??
-                    (children ? String(children) : undefined)
+                    trackingProps?.id ?? getDefaultTrackingLabel(children)
                 }
-                data-track-label={children ? String(children) : undefined}
+                data-track-label={getDefaultTrackingLabel(children)}
                 {...getExtraTrackingAttributes(
                     trackingProps?.extra,
                     buttonProps,
