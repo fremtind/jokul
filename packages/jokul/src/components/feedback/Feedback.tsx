@@ -1,7 +1,10 @@
 import React, { type ReactElement, type ReactNode, useState } from "react";
 import { COMPONENT_NAMES } from "../metadata.js";
 import type { BaseTextAreaProps } from "../text-area/types.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { Tracking } from "../types.js";
 import { FeedbackContextProvider } from "./feedbackContext.js";
 import { Followup } from "./followup/Followup.js";
@@ -80,15 +83,9 @@ export const Feedback = ({
             data-track-component-name={COMPONENT_NAMES.Feedback}
             data-track-id={
                 trackingProps?.id ??
-                (mainQuestionProps.label
-                    ? String(mainQuestionProps.label)
-                    : undefined)
+                getDefaultTrackingLabel(mainQuestionProps.label)
             }
-            data-track-label={
-                mainQuestionProps.label
-                    ? String(mainQuestionProps.label)
-                    : undefined
-            }
+            data-track-label={getDefaultTrackingLabel(mainQuestionProps.label)}
             data-track-type={mainQuestionProps.type}
             {...getExtraTrackingAttributes(
                 trackingProps?.extra,

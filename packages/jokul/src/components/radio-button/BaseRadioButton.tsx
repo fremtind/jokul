@@ -2,7 +2,10 @@ import clsx from "clsx";
 import React, { forwardRef } from "react";
 import { useId } from "../../hooks/useId/useId.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { BaseRadioButtonProps } from "./types.js";
 
 export const BaseRadioButton = forwardRef<
@@ -53,12 +56,9 @@ export const BaseRadioButton = forwardRef<
                     trackingComponentName ?? COMPONENT_NAMES.RadioButton
                 }
                 data-track-id={
-                    trackingProps?.id ??
-                    (trackingLabel ? String(trackingLabel) : undefined)
+                    trackingProps?.id ?? getDefaultTrackingLabel(trackingLabel)
                 }
-                data-track-label={
-                    trackingLabel ? String(trackingLabel) : undefined
-                }
+                data-track-label={getDefaultTrackingLabel(trackingLabel)}
                 data-track-checked={
                     disableDefaultTrackingProps ? undefined : checked
                 }

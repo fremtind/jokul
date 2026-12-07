@@ -3,7 +3,10 @@ import React, { forwardRef } from "react";
 import { CheckIcon } from "../icon/icons/CheckIcon.js";
 import { CloseIcon } from "../icon/icons/CloseIcon.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { ChipProps } from "./types.js";
 
 export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
@@ -20,9 +23,9 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
             {...rest}
             data-track-component-name={COMPONENT_NAMES.Chip}
             data-track-id={
-                trackingProps?.id ?? (children ? String(children) : undefined)
+                trackingProps?.id ?? getDefaultTrackingLabel(children)
             }
-            data-track-label={children ? String(children) : undefined}
+            data-track-label={getDefaultTrackingLabel(children)}
             data-track-variant={variant}
             {...getExtraTrackingAttributes(trackingProps?.extra, rest)}
         >

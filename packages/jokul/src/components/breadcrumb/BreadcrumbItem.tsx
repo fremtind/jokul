@@ -1,7 +1,10 @@
 import clsx from "clsx";
 import React, { type AnchorHTMLAttributes } from "react";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { BreadcrumbItemProps } from "./types.js";
 
 export const BreadcrumbItem = ({
@@ -19,9 +22,9 @@ export const BreadcrumbItem = ({
                         AnchorHTMLAttributes<HTMLAnchorElement>
                     >(child)
                 ) {
-                    const trackingLabel = child.props.children
-                        ? String(child.props.children)
-                        : undefined;
+                    const trackingLabel = getDefaultTrackingLabel(
+                        child.props.children,
+                    );
 
                     return React.cloneElement<
                         AnchorHTMLAttributes<HTMLAnchorElement>

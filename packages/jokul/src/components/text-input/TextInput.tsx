@@ -2,7 +2,10 @@ import clsx from "clsx";
 import React, { forwardRef } from "react";
 import { InputGroup } from "../input-group/InputGroup.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import { BaseTextInput } from "./BaseTextInput.js";
 import type { TextInputProps } from "./types.js";
 
@@ -48,9 +51,9 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
                     className={inputClassName}
                     data-track-component-name={COMPONENT_NAMES.TextInput}
                     data-track-id={
-                        trackingProps?.id ?? (label ? String(label) : undefined)
+                        trackingProps?.id ?? getDefaultTrackingLabel(label)
                     }
-                    data-track-label={label ? String(label) : undefined}
+                    data-track-label={getDefaultTrackingLabel(label)}
                     data-track-type={rest.type}
                     data-track-max-length={rest.maxLength}
                     {...getExtraTrackingAttributes(trackingProps?.extra, rest)}

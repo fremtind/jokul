@@ -23,7 +23,10 @@ import { COMPONENT_NAMES } from "../metadata.js";
 import { Tooltip } from "../tooltip/Tooltip.js";
 import { TooltipContent } from "../tooltip/TooltipContent.js";
 import { TooltipTrigger } from "../tooltip/TooltipTrigger.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { ComboboxProps, ComboboxValuePair } from "./types.js";
 
 export function getComboboxValuePair(
@@ -467,9 +470,9 @@ export const Combobox: FC<ComboboxProps> = (props) => {
                             data-track-component-name={COMPONENT_NAMES.Combobox}
                             data-track-id={
                                 trackingProps?.id ??
-                                (label ? String(label) : undefined)
+                                getDefaultTrackingLabel(label)
                             }
-                            data-track-label={label ? String(label) : undefined}
+                            data-track-label={getDefaultTrackingLabel(label)}
                             data-track-has-tag-hover={hasTagHover}
                             {...getExtraTrackingAttributes(
                                 trackingProps?.extra,

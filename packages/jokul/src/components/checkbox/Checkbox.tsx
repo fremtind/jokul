@@ -2,7 +2,10 @@ import clsx from "clsx";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import { useId } from "../../hooks/useId/useId.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { CheckboxProps } from "./types.js";
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
@@ -71,11 +74,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
                     }
                     data-track-id={
                         trackingProps?.id ??
-                        (trackingLabel ? String(trackingLabel) : undefined)
+                        getDefaultTrackingLabel(trackingLabel)
                     }
-                    data-track-label={
-                        trackingLabel ? String(trackingLabel) : undefined
-                    }
+                    data-track-label={getDefaultTrackingLabel(trackingLabel)}
                     data-track-selected={
                         disableDefaultTrackingProps ? undefined : checked
                     }
