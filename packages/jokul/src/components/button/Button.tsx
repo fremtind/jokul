@@ -4,7 +4,10 @@ import { useAriaLiveRegion } from "../../hooks/useAriaLiveRegion/useAriaLiveRegi
 import type { PolymorphicRef } from "../../utilities/polymorphism/polymorphism.js";
 import { Loader } from "../loader/Loader.js";
 import { COMPONENT_NAMES } from "../metadata.js";
-import { getExtraTrackingAttributes } from "../types.js";
+import {
+    getDefaultTrackingLabel,
+    getExtraTrackingAttributes,
+} from "../types.js";
 import type { ButtonComponent, ButtonProps } from "./types.js";
 
 export const Button = React.forwardRef(function Button<
@@ -48,9 +51,9 @@ export const Button = React.forwardRef(function Button<
             {...ariaLive}
             data-track-component-name={COMPONENT_NAMES.Button}
             data-track-id={
-                trackingProps?.id ?? (children ? String(children) : undefined)
+                trackingProps?.id ?? getDefaultTrackingLabel(children)
             }
-            data-track-label={children ? String(children) : undefined}
+            data-track-label={getDefaultTrackingLabel(children)}
             data-track-variant={variant}
             data-loading={showLoader}
             className={cn("jkl-button", `jkl-button--${variant}`, className)}
