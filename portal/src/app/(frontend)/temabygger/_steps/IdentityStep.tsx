@@ -9,8 +9,8 @@ import Link from "next/link";
 import { useThemeDraft } from "../_context/ThemeDraftContext";
 import {
     DISPLAY_FONT_SELECT_OPTIONS,
-    type FontOptionId,
     REGULAR_FONT_SELECT_OPTIONS,
+    getFontOptionIdByLabel,
 } from "../_shared/fontOptions";
 import { StepCard } from "./StepCard";
 
@@ -46,15 +46,15 @@ export function IdentityStep() {
                     items={REGULAR_FONT_SELECT_OPTIONS}
                     width="100%"
                     value={
-                        draft.fonts?.regular.family ||
+                        draft.fonts?.regular.label ||
                         REGULAR_FONT_SELECT_OPTIONS[0].value
                     }
-                    onChange={(event) =>
-                        dispatch({
-                            type: "SET_REGULAR_FONT",
-                            font: event.target.value as FontOptionId,
-                        })
-                    }
+                    onChange={(event) => {
+                        const font = getFontOptionIdByLabel(event.target.value);
+                        if (font) {
+                            dispatch({ type: "SET_REGULAR_FONT", font });
+                        }
+                    }}
                 />
                 <Select
                     name="displayFont"
@@ -63,15 +63,15 @@ export function IdentityStep() {
                     items={DISPLAY_FONT_SELECT_OPTIONS}
                     width="100%"
                     value={
-                        draft.fonts?.display?.family ||
+                        draft.fonts?.display?.label ||
                         REGULAR_FONT_SELECT_OPTIONS[0].value
                     }
-                    onChange={(event) =>
-                        dispatch({
-                            type: "SET_DISPLAY_FONT",
-                            font: event.target.value as FontOptionId,
-                        })
-                    }
+                    onChange={(event) => {
+                        const font = getFontOptionIdByLabel(event.target.value);
+                        if (font) {
+                            dispatch({ type: "SET_DISPLAY_FONT", font });
+                        }
+                    }}
                 />
             </Flex>
             <Button as={Link} href="/temabygger/grunnfarge" variant="primary">

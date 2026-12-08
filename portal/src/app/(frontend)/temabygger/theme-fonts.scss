@@ -23,6 +23,40 @@
 }
 
 @font-face {
+    font-family: Wigrum;
+    font-display: swap;
+    font-weight: 400;
+    src: url("/fonts/brands/fana/wigrumweb-light.woff")
+        format("woff");
+}
+
+@font-face {
+    font-family: Wigrum;
+    font-display: swap;
+    font-weight: 400;
+    font-style: italic;
+    src: url("/fonts/brands/fana/wigrumweb-lightitalic.woff")
+        format("woff");
+}
+
+@font-face {
+    font-family: Wigrum;
+    font-display: swap;
+    font-weight: 700;
+    src: url("/fonts/brands/fana/wigrumweb-regular.woff")
+        format("woff");
+}
+
+@font-face {
+    font-family: Wigrum;
+    font-display: swap;
+    font-weight: 700;
+    font-style: italic;
+    src: url("/fonts/brands/fana/wigrumweb-italic.woff")
+        format("woff");
+}
+
+@font-face {
     font-family: "DNB Sans";
     font-display: swap;
     font-weight: 400;
