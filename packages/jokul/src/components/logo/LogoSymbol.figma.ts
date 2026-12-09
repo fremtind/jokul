@@ -1,4 +1,4 @@
-// url=https://www.figma.com/file/jnE6mPCHVfbjn7a0AiKGEK/Logo?node-id=5255:284
+// url=https://www.figma.com/design/jnE6mPCHVfbjn7a0AiKGEK/J%C3%B8kul-v6?node-id=5255:284
 // component=Logo
 
 import figma from "figma";
