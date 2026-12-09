@@ -10,14 +10,13 @@ All commands run from the repo root unless noted. Package manager is pnpm (versi
 
 ```bash
 pnpm boot                 # install + husky + build (first-time setup)
-pnpm dev                  # portal (:3333) + Storybook (:6007)
-pnpm dev:portal           # portal only
-pnpm dev:storybook        # Storybook only
+pnpm dev                  # Storybook (:6007)
+pnpm dev:storybook        # Storybook (samme som `pnpm dev`)
 pnpm build                # build all @fremtind/* packages
 pnpm lint                 # check with Biome (does not write changes)
 pnpm lint:fix             # apply Biome fixes (writes changes)
-pnpm typecheck            # packages + portal
-pnpm test                 # run library and portal unit tests once
+pnpm typecheck            # packages
+pnpm test                 # run library unit tests once
 pnpm ci:test              # what CI runs: test + lint:ci + typecheck
 ```
 
@@ -45,17 +44,15 @@ pnpm integration:new          # the visual-regression/ project
 CI=true pnpm integration:axe  # Axe/WCAG only — the CI=true prefix is required
 ```
 
-Other: `pnpm changeset`, `pnpm check:security-overrides`, `pnpm --filter @fremtind/jokul figma:test` (Figma Code Connect dry run), `pnpm --filter portal typegen` (Sanity schema → types).
+Other: `pnpm changeset`, `pnpm check:security-overrides`, `pnpm --filter @fremtind/jokul figma:test` (Figma Code Connect dry run).
 
 **Never run `pnpm reboot` or `pnpm clean` as generic troubleshooting.** `clean` is `git clean -xfd -e '*.env*'` and deletes untracked and ignored files. Preview with `git clean -ndx -e '*.env*'` first.
 
 ## Workspace layout
 
-pnpm workspace (`pnpm-workspace.yaml`): `packages/*`, `portal`, `utils`, `actions/*`.
+pnpm workspace (`pnpm-workspace.yaml`): `packages/*`, `utils`, `actions/*`.
 
 - `packages/jokul` — the published monopackage `@fremtind/jokul`: all React components, SCSS, design tokens, hooks, utilities, the `jokul` CLI (`bin/`) and codemods.
-- `portal` — Next.js 16 App Router docs site (jokul.fremtind.no). Content comes from Sanity CMS (`portal/src/sanity`, studio at `/studio`) plus MDX; it embeds the built Storybook.
-- `packages/mcp-server` — MCP server exposing Jøkul docs/components to AI agents.
 - `packages/stylelint-config-jkl` — shared stylelint config, referenced from root `package.json`.
 - `utils` — not published: `utils/playwright` (`TestHelper`, Axe fixture), `utils/vite` (dev-server plumbing), `utils/dev-example` (the `ComponentExample` harness the `development/` folders render into).
 - `.storybook` — single Storybook over `packages/jokul/**/*.stories.*`.
