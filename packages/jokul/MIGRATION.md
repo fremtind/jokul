@@ -2,6 +2,7 @@
 
 ## Innhold
 
+- [Migrering til Jøkul 6.4](#jøkul-64)
 - [Migrering til Jøkul 6](#jøkul-60)
 - [Migrering til Jøkul 5](#jøkul-50)
 - [Migrering til Jøkul 4](#jøkul-40)
@@ -14,6 +15,68 @@ pnpm exec jokul codemod [--dry-run] [--verbose] [sti ...]
 ```
 
 Se [codemods/CODEMODS.md](./codemods/CODEMODS.md) for full oversikt over hva hver codemod fikser automatisk og hva som krever manuell vurdering.
+
+## Jøkul 6.4/Jøkul 5.8
+
+### `Logo` følger den nye merkevaren
+
+Fremtind har ny merkevare, og `Logo` tegner nå det nye navnetrekket og det nye logosymbolet. Grafikken er ny, og flere props har mistet jobben sin. Endringene er brudd, men shippes som minor fordi ingen konsument på Jøkul 6 bruker det som fjernes.
+
+Begge varianter er tegnet på nytt: `<Logo />` viser fortsatt symbol og navnetrekk, men i ny utførelse — avrundet tinde og tyngre skrift. Boksene er Figmas egne, tett rundt grafikken, så sideforholdet er endret for alle som bruker komponenten:
+
+| Variant             | Før                                                           | Nå           |
+| ------------------- | ------------------------------------------------------------- | ------------ |
+| `<Logo />`          | `32 27 581 120` (4,84:1)                                      | `0 0 384 50` (7,68:1) |
+| `<Logo isSymbol />` | `31 60 150 83` (1,81:1) eller den brede boksen med `centered` | `0 0 133 68` (1,96:1) |
+
+**Det betyr at du må kontrollere størrelsen der du bruker logoen.** Komponenten setter fortsatt ingen `width` eller `height` selv, så boksen bestemmer hvor stort merket blir i din CSS:
+
+- `<Logo />` går fra 4,84:1 til 7,68:1. Ved uendret CSS-bredde blir elementet **37 % lavere** enn før.
+- Brukte du `isSymbol` **uten** `centered`, er boksen i praksis uendret (1,81:1 → 1,96:1).
+- Brukte du `isSymbol` **med** `centered`, lå symbolet i den brede boksen med luft rundt. Nå fyller det boksen, og blir flere ganger større ved uendret CSS-bredde.
+
+#### Fjernede props
+
+| Fjernet prop | Hva du gjør                                                                    |
+| ------------ | ------------------------------------------------------------------------------ |
+| `animated`   | Fjern propen. Den nye logoen har ingen animasjon.                              |
+| `centered`   | Fjern propen. Symbolet er alltid sentrert i boksen.                            |
+| `title`      | Fjern propen. Logoen har alltid det tilgjengelige navnet «Fremtind».           |
+
+```diff
+- <Logo className="kfp-direkte-header__logo" animated={false} isSymbol={false} />
++ <Logo className="kfp-direkte-header__logo" isSymbol={false} />
+```
+
+```diff
+- <Logo className="bfl-logo" isSymbol centered={false} />
++ <Logo className="bfl-logo" isSymbol />
+```
+
+Codemoden fjerner alle tre props automatisk: `pnpm exec jokul codemod`.
+
+#### `LogoStamp` er fjernet
+
+Logostempelet viste den gamle F-en omkranset av gamle taglines, og er fjernet uten erstatning. Det samme gjelder de seks tekst-path-komponentene stempelet brukte:
+
+```diff
+- import { LogoStamp, FraSB1ogDNB } from "@fremtind/jokul/logo";
+-
+- <LogoStamp title="Forsikring levert av Fremtind">
+-     <FraSB1ogDNB />
+- </LogoStamp>
+```
+
+| Fjernet eksport                                                                                                                                   | Erstatning            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `LogoStamp`, `LogoStampProps`                                                                                                                     | Ingen.                |
+| `ForsikringLevertAvFremtind`, `FraSB1ogDNB`, `InnovasjonFraFremtind`, `TeknologiFraFremtind`, `VartEgetForsikringsselskap`, `VartForsikringsselskap` | Ingen.                |
+
+Trenger du et stempel, må det lages som egen grafikk i konsumentprosjektet. Codemoden kan ikke fjerne bruken automatisk, men gir varsel om filer som må endres manuelt.
+
+#### Fjernede CSS-klasser
+
+Modifikator- og elementklassene til logoen er borte sammen med geometrien de hørte til: `.jkl-logo__F`, `.jkl-logo__F-line`, `.jkl-logo__fremtind`, `.jkl-logo--animated`, `.jkl-logo--centered`, `.jkl-logo--symbol-only` og hele `.jkl-logo-stamp`. Rot-klassen `.jkl-logo` er uendret og kan fortsatt styles utenfra.
 
 ## Jøkul 6.0
 

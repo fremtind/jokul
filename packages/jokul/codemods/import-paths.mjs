@@ -15,6 +15,7 @@ import {
     removeRedundantWebfontsCssImport,
     reorderConfiguredFontImport,
 } from "./transforms/import-specifiers.mjs";
+import { applyLogoTransforms } from "./transforms/logo.mjs";
 import { applyRegisterWithMaskTransforms } from "./transforms/register-with-mask.mjs";
 import { applySelectTransforms } from "./transforms/select.mjs";
 import { collectManualMigrationWarnings } from "./transforms/warnings.mjs";
@@ -78,7 +79,8 @@ export function transformImportPaths(text, filePath = "") {
     const dateInput = applyDateInputTransforms(expandablePanel.text);
     const select = applySelectTransforms(dateInput.text);
     const masks = applyRegisterWithMaskTransforms(select.text);
-    let next = masks.text;
+    const logo = applyLogoTransforms(masks.text);
+    let next = logo.text;
     let reordered = false;
 
     if (/\.(sass|scss)$/i.test(filePath)) {
@@ -117,7 +119,8 @@ export function transformImportPaths(text, filePath = "") {
             expandablePanel.count +
             dateInput.count +
             select.count +
-            masks.count,
+            masks.count +
+            logo.count,
         warnings,
         reordered,
     };
