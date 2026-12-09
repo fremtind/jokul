@@ -13,10 +13,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Logo: Story = {
     args: {
-        animated: false,
         isSymbol: false,
-        centered: false,
-        title: "Fremtind",
     },
     render: ({ ...args }) => (
         <LogoComponent {...args} style={{ width: "100%" }} />

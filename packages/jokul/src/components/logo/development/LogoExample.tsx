@@ -6,14 +6,9 @@ import type {
 import { Logo } from "../Logo.js";
 
 export const logoExampleKnobs: ExampleKnobsProps = {
-    boolProps: ["Animert", "Kun symbol", "Sentrert"],
+    boolProps: ["Kun symbol"],
 };
 
 export const LogoExample: FC<ExampleComponentProps> = ({ boolValues }) => (
-    <Logo
-        className="logo-example"
-        animated={boolValues?.["Animert"]}
-        isSymbol={boolValues?.["Kun symbol"]}
-        centered={boolValues?.["Sentrert"]}
-    />
+    <Logo className="logo-example" isSymbol={boolValues?.["Kun symbol"]} />
 );

@@ -26,6 +26,12 @@ const MANUAL_MIGRATION_WARNINGS = [
         message:
             "Fjernede Tailwind-kantklasser (border-border-action, border-border-input, border-border-separator m.fl.). Bruk border-border-default, border-border-subdued eller border-border-strong i stedet.",
     },
+    {
+        pattern:
+            /\bLogoStamp(?:Props)?\b|\b(?:ForsikringLevertAvFremtind|FraSB1ogDNB|InnovasjonFraFremtind|TeknologiFraFremtind|VartEgetForsikringsselskap|VartForsikringsselskap)\b/,
+        message:
+            "LogoStamp og tekst-path-komponentene (ForsikringLevertAvFremtind, FraSB1ogDNB, InnovasjonFraFremtind, TeknologiFraFremtind, VartEgetForsikringsselskap, VartForsikringsselskap) er fjernet uten erstatning fordi de viser den gamle merkevaren. Fjern bruken eller erstatt den med egen grafikk.",
+    },
 ];
 
 export function collectManualMigrationWarnings(text) {
