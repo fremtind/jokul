@@ -20,7 +20,6 @@ const config: StorybookConfig = {
                 "**/*.stories.tsx",
                 "**/*.test.tsx",
                 "**/*.figma.tsx",
-                "**/text-paths/**",
                 "**/development/**",
                 "**/documentation/**",
             ],

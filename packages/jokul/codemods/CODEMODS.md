@@ -203,6 +203,28 @@ Importer fra `@fremtind/jokul/utilities` (og gamle `@fremtind/jokul/core`) rydde
 de fjernede navnene tas ut og `registerWithMasks` legges til. Aliaserte importer
 (`... as x`) migreres ikke automatisk og gir et varsel.
 
+#### `Logo` (ny merkevare)
+
+Logoen er byttet til den nye merkevaren, og props som ikke lenger har noen virkning fjernes fra `<Logo>`-kall:
+
+| Fjernet prop | Begrunnelse                                            |
+| ------------ | ------------------------------------------------------ |
+| `animated`   | Den nye logoen har ingen animasjon.                    |
+| `centered`   | Symbolet er alltid sentrert i viewboksen.              |
+| `title`      | Logoen heter alltid «Fremtind», og tittelen hardkodes. |
+
+```tsx
+// Før
+<Logo className="header__logo" animated={false} isSymbol={false} />
+
+// Etter
+<Logo className="header__logo" isSymbol={false} />
+```
+
+`LogoStamp` og tekst-path-komponentene er fjernet uten erstatning og gir varsel.
+
+---
+
 ### Varsler (krever manuell vurdering)
 
 Disse mønstrene kan ikke omdøpes automatisk. Codemoden skriver ut ett varsel per fil der mønsteret finnes.
@@ -218,3 +240,4 @@ Disse mønstrene kan ikke omdøpes automatisk. Codemoden skriver ut ett varsel p
 | `<DateInput>` `onChange`                                                                                                                                | Gir nå et standard React change-event. Les datoen fra `event.target.value`.                       |
 | `defaultShow`                                                                                                                                           | Fjernet fra DateInput. Kalenderen åpnes via kalenderknappen.                                      |
 | `extended`, `invalid`, `yearsToShow`, `days`, `months`, `monthLabel`, `yearLabel`, `action`, `showCalendarLabel`, `hideCalendarLabel`, `textInputProps` | Fjernet fra DateInput. Se migrasjonsguiden for erstatninger.                                      |
+| `LogoStamp`, `ForsikringLevertAvFremtind`, `FraSB1ogDNB`, `InnovasjonFraFremtind`, `TeknologiFraFremtind`, `VartEgetForsikringsselskap`, `VartForsikringsselskap` | Fjernet uten erstatning fordi de viser den gamle merkevaren. Fjern bruken eller lag egen grafikk. |
