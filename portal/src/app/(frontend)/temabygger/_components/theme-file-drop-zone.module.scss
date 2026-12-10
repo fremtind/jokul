@@ -1,0 +1,20 @@
+.dropZone {
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    border: 2px dashed var(--jkl-color-border-action);
+    border-radius: var(--jkl-border-radius-m);
+    background-color: color-mix(
+        in srgb,
+        var(--jkl-color-background-container) 85%,
+        transparent
+    );
+    color: var(--jkl-color-text-default);
+    pointer-events: none;
+}
