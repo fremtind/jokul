@@ -20,19 +20,44 @@ export function createThemePreviewHref(draft: JokulThemeFile): string {
     return `/temabygger/forhandsvisning?${params.toString()}`;
 }
 
+/** Leser et serialisert utkast fra `?draft=`. Ugyldige verdier gir `undefined`. */
+export function parseThemeDraftSearchParam(
+    value: string | null | undefined,
+): JokulThemeFile | undefined {
+    if (!value) {
+        return undefined;
+    }
+
+    try {
+        return parseThemeDraftPayload(JSON.parse(value))?.draft;
+    } catch {
+        return undefined;
+    }
+}
+
+// Brukes bare for å validere resten av utkastet, og lagres aldri.
+const DRAFT_NAME_PLACEHOLDER = "utkast";
+
+/**
+ * Et utkast er et tema under arbeid. Navnet kan derfor være tomt eller
+ * mangle kebab-case, mens resten av temaet må være gyldig.
+ */
 export function parseThemeDraftPayload(
     value: unknown,
 ): ThemeDraftPayload | undefined {
-    if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    if (!isRecord(value) || value.version !== THEME_DRAFT_VERSION) {
         return undefined;
     }
 
-    const payload = value as Partial<ThemeDraftPayload>;
-    if (payload.version !== THEME_DRAFT_VERSION) {
+    const { draft } = value;
+    if (!isRecord(draft) || typeof draft.name !== "string") {
         return undefined;
     }
 
-    const validatedDraft = validateThemeFile(payload.draft);
+    const validatedDraft = validateThemeFile({
+        ...draft,
+        name: DRAFT_NAME_PLACEHOLDER,
+    });
 
     if (!validatedDraft.valid) {
         return undefined;
@@ -40,6 +65,10 @@ export function parseThemeDraftPayload(
 
     return {
         version: THEME_DRAFT_VERSION,
-        draft: validatedDraft.theme,
+        draft: { ...validatedDraft.theme, name: draft.name },
     };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
 }

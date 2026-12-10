@@ -44,6 +44,14 @@ const nextConfig = {
                 permanent: false,
             },
             {
+                // Et tema i URL-en lastes inn av /temabygger, uansett hvilket
+                // steg lenken peker på. Query-strengen følger med videre.
+                source: "/temabygger/:step(identitet|grunnfarge|farger|innsending)/:path*",
+                has: [{ type: "query", key: "draft" }],
+                destination: "/temabygger",
+                permanent: false,
+            },
+            {
                 source: "/storybook",
                 destination: "https://fremtind.github.io/jokul/latest/",
                 permanent: true,
