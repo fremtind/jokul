@@ -8,23 +8,24 @@ import { Text, Title } from "@fremtind/jokul/typography";
 import Link from "next/link";
 import { useThemeDraft } from "../_context/ThemeDraftContext";
 import { createThemePreviewHref } from "../_shared/themeDraftPayload";
-import { createThemeBlob } from "../_shared/themeTokenMail";
+import { createThemeBlob, toThemeFile } from "../_shared/themeTokenMail";
 import { SharePreviewModal } from "./SharePreviewModal";
 import { StepCard } from "./StepCard";
 
 export function SendThemeStep() {
     const { draft, dispatch } = useThemeDraft();
-    const { name, includeDarkMode } = draft;
+    const { includeDarkMode } = draft;
     const [shareModalInstance, shareModalConfig] = useModal({
         title: "Del forhåndsvisning",
     });
 
     const previewHref = createThemePreviewHref(draft);
+    const themeFile = toThemeFile(draft);
 
     const downloadAction = {
         as: "a",
-        download: `${name || "tema"}.json`,
-        href: createThemeBlob(draft),
+        download: `${themeFile.name}.json`,
+        href: createThemeBlob(themeFile),
         children: "Last ned tema",
     };
 
