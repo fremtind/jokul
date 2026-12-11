@@ -1,1 +1,0 @@
-export { seoFields } from "./seo";

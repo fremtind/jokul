@@ -6,33 +6,24 @@
     "scripts": {
         "clean": "git clean -xfd -e '*.env*'",
         "build": "pnpm --filter \"@fremtind/*\" -r build",
-        "docker:build:mcp": "docker build -f mcp-server.Dockerfile -t jokul-mcp-server .",
         "build:docs": "pnpm build && pnpm build:storybook",
-        "build:portal": "pnpm --filter \"portal\" build",
         "build:storybook": "storybook build",
         "commit": "git-cz",
         "cosign": "git-cz -S",
-        "typecheck": "run-p typecheck:packages typecheck:portal",
-        "typecheck:packages": "tsc --noEmit",
-        "typecheck:portal": "pnpm --filter portal typecheck",
+        "typecheck": "tsc --noEmit",
         "lint": "biome check --reporter=summary",
         "lint:fix": "biome check --write --reporter=summary",
         "lint:ci": "biome lint --reporter=github",
         "ci:test": "run-p test lint:ci typecheck",
-        "test": "pnpm --filter \"@fremtind/jokul\" test && pnpm --filter portal test",
+        "test": "pnpm --filter \"@fremtind/jokul\" test",
         "changeset": "changeset",
         "release:version": "changeset version",
         "release:pre:enter": "changeset pre enter next",
         "release:pre:exit": "changeset pre exit",
         "release:publish": "pnpm build && changeset publish",
         "release": "pnpm release:publish",
-        "dev": "run-p dev:portal dev:storybook build:storybook",
-        "dev:portal": "pnpm --filter \"portal\" dev",
+        "dev": "pnpm dev:storybook",
         "dev:storybook": "storybook dev -p 6007 --no-open",
-        "prestart": "pnpm build && pnpm build:portal && pnpm sync-standalone-assets",
-        "start": "pnpm start:portal",
-        "start:portal": "PORT=3333 node portal/.next/standalone/portal/server.js",
-        "sync-standalone-assets": "rm -rf portal/.next/standalone/portal/.next/static portal/.next/standalone/portal/public && cp -R portal/.next/static portal/.next/standalone/portal/.next/static && cp -R portal/public portal/.next/standalone/portal/public",
         "boot": "pnpm install && pnpm prepare && pnpm build",
         "reboot": "pnpm clean && pnpm boot",
         "integration:new": "playwright test --project=\"Nye integrasjonstester\"",
@@ -106,11 +97,6 @@
         ],
         "*.{scss,css}": [
             "stylelint --fix --config=packages/stylelint-config-jkl/index.mjs"
-        ],
-        "./portal/src/sanity/**/*.(ts|tsx)": [
-            "sh -c 'pnpm --filter portal typegen' --",
-            "git add ./portal/src/sanity/extract.json",
-            "git add ./portal/src/sanity/types.ts"
         ]
     },
     "stylelint": {

@@ -19,6 +19,7 @@
         "./codemods",
         "./styles",
         "./src/fonts",
+        "./src/theme/schema",
         "./src/tokens/metadata",
         "./package.json"
     ],
@@ -29,6 +30,7 @@
         "./package.json": "./package.json",
         "./styles/jkl": "./styles/jkl/_index.scss",
         "./styles/*": "./styles/*",
+        "./theme/schema/*": "./src/theme/schema/*",
         "./tokens/metadata/*": "./src/tokens/metadata/*",
         "./tailwind": {
             "import": {

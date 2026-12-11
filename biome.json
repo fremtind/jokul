@@ -44,9 +44,7 @@
         },
         "ignore": [
             "actions/",
-            "scripts/",
-            "portal/src/sanity/types.ts",
-            "portal/src/sanity/extract.json"
+            "scripts/"
         ]
     },
     "javascript": {
