@@ -1,5 +1,14 @@
 # portal
 
+## 1.10.0-next.9
+
+### Patch Changes
+
+- Updated dependencies [ec41083]
+- Updated dependencies [23601a5]
+- Updated dependencies [1e66e7e]
+  - @fremtind/jokul@6.1.0-next.9
+
 ## 1.10.0-next.8
 
 ### Minor Changes
