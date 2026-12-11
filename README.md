@@ -84,8 +84,20 @@ Når vi skal utgi ny major-versjon av Jøkul følger vi følgende oppskrift
     - Oppdater versjoner av pakkene med `pnpm release:version`
     - Lag en PR med disse endringene mot `main`
 2. Merge inn PRen du nettopp laget. **Ny major-versjon vil nå bli publisert**
-3. Lag en ny branch ut fra `main` for versjonen du nettopp publiserte, f.eks. `jokul-7.x` hvis du publiserte versjon `7.0.0`, og push den til GitHub
-4. Oppdater `.github/maintained-versions.json` med den nye major-versjonen, og lag en PR med endringen mot `main`. **Backport endringen til alle brancher som er støttet** (de som er listet opp i filen)
+3. Lag en ny branch for versjonen du nettopp publiserte, f.eks. `jokul-7.x` hvis du publiserte versjon `7.0.0`, og oppdater `.github/maintained-versions.json`. Dette gjør du med scriptet [`scripts/create-backport-branch.mjs`](scripts/create-backport-branch.mjs), kjørt fra en ren branch ut fra `main`:
+
+    ```sh
+    pnpm release:backport-branch
+    ```
+
+    Uten argumenter spørres du om major, `latest`, maks bump-nivå og om branchen skal pushes. Alt kan også gis som argumenter, f.eks. `--major 7 --max-bump minor --latest --push`. `--yes` hopper over spørsmålene.
+
+    Scriptet lager `jokul-7.x` ut fra `origin/main`, markerer `@fremtind/stylelint-config-jkl` som privat på den nye branchen (pakken publiseres kun fra `main`, ellers feiler release når en backportet changeset bumper den), legger branchen til i `maintained-versions.json` og pusher den. Uten `--push` blir branchen bare laget lokalt.
+
+    Majoren må stemme med versjonen på `--ref` (`origin/main` som standard), så du får en feilmelding hvis du prøver å lage `jokul-7.x` fra en `main` som ikke er på 7. Kjører du scriptet i dette steget er `main` ute av prerelease-modus og står på den nye majoren. Lager du branchen i etterkant, pek `--ref` på en tag eller sha, f.eks. `--ref @fremtind/jokul@7.0.0`.
+
+    `--max-bump` styrer hvor høyt changeset-nivå som backportes til branchen, og er `minor` med `--latest` og ellers `patch`. Den nyeste branchen publiserer alltid med npm-taggen `latest`, så `--latest` er på som standard når majoren er høyere enn de som står i registeret — da flyttes `"latest": true` fra forrige branch, slik at kun én branch publiserer `latest`.
+4. Lag en PR med endringen i `.github/maintained-versions.json` mot `main`, og **merg den før den første releasen fra den nye branchen**. Registeret leses alltid fra `main`, så endringen trenger ikke backportes — men før den er merget vil `jokul-7.x` publisere med npm-taggen `version-7` selv om den skal være `latest`. Grenbeskyttelse og merge-kø settes opp av GitHub-rulesets som matcher `jokul-[0-9].x`, så det trengs ikke gjøres per branch
 5. Skru på igjen prerelease-modus i `main` med `pnpm release:pre:enter`
 
 ## Bruk av pakkene
