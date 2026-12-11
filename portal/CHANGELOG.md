@@ -1,5 +1,15 @@
 # portal
 
+## 1.9.8
+
+### Patch Changes
+
+- Updated dependencies [9e87143]
+- Updated dependencies [fb6139c]
+- Updated dependencies [3368c13]
+- Updated dependencies [362e113]
+  - @fremtind/jokul@6.4.0
+
 ## 1.9.7
 
 ### Patch Changes
