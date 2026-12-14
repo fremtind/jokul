@@ -16,6 +16,6 @@ export const Logo: Story = {
         isSymbol: false,
     },
     render: ({ ...args }) => (
-        <LogoComponent {...args} style={{ height: "100%" }} />
+        <LogoComponent {...args} style={{ height: "2rem" }} />
     ),
 };
