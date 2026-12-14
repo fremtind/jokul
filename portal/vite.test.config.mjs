@@ -17,5 +17,8 @@ export default defineConfig({
         environment: "jsdom",
         include: ["src/**/*.test.?(c|m)ts?(x)"],
         passWithNoTests: true,
+        // Fra Node 25 skygger Nodes egen localStorage (som er undefined uten
+        // --localstorage-file) for jsdom sin. Slå den av, så jsdom sin brukes.
+        execArgv: ["--no-experimental-webstorage"],
     },
 });
