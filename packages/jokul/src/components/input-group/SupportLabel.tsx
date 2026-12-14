@@ -2,6 +2,7 @@ import clsx from "clsx";
 import React, { type FC } from "react";
 import type { IconComponent } from "../icon/Icon.jsx";
 import { ErrorIcon } from "../icon/icons/ErrorIcon.js";
+import { InfoIcon } from "../icon/icons/InfoIcon.js";
 import { SuccessIcon } from "../icon/icons/SuccessIcon.js";
 import { WarningIcon } from "../icon/icons/WarningIcon.js";
 import { Text } from "../typography/Text.jsx";
@@ -11,7 +12,7 @@ const ICON: Record<SupportLabelType, IconComponent | typeof React.Fragment> = {
     error: ErrorIcon,
     success: SuccessIcon,
     warning: WarningIcon,
-    help: React.Fragment,
+    help: InfoIcon,
 };
 
 export const SupportLabel: FC<SupportLabelProps> = ({
@@ -47,9 +48,7 @@ export const SupportLabel: FC<SupportLabelProps> = ({
             className={componentClassName}
             data-color={isHelp ? undefined : labelType}
         >
-            <Icon
-                className={isHelp ? undefined : "jkl-form-support-label__icon"}
-            />
+            {!isHelp && <Icon className="jkl-form-support-label__icon" />}
             {errorLabel || helpLabel || label}
         </Text>
     );
