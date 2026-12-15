@@ -1,0 +1,1 @@
+@layer jokul.components{.jkl-logo{color:var(--jkl-color-text-default)}@media screen and (forced-colors:active){.jkl-logo{stroke:CanvasText;fill:CanvasText}.jkl-logo svg,.jkl-logo path{stroke:CanvasText;fill:CanvasText}}}
