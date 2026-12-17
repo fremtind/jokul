@@ -5,7 +5,7 @@
     @supports (font: -apple-system-body) {
         @media (pointer: coarse) {
             :root {
-                /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
+                /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword, rule-selector-property-disallowed-list */
                 font: -apple-system-body;
             }
         }
