@@ -1,5 +1,14 @@
 @use "@fremtind/jokul/styles/jkl";
 
+// Forsinkelsene i Chrome og Edge. Firefox og Safari får de samme verdiene fra
+// useInterestFallback, som styrer popoveren med showPopover() der.
+.componentPageLinkTrigger {
+    // stylelint-disable property-no-unknown -- interest-delay-* er ikke i stylelints liste over kjente egenskaper ennå
+    interest-delay-start: 150ms;
+    interest-delay-end: 250ms;
+    // stylelint-enable property-no-unknown
+}
+
 .componentPageLinkPopover {
     display: none;
     position: fixed;
@@ -11,6 +20,12 @@
     box-shadow: jkl.$shadow-navigation--hover;
 
     &:popover-open {
+        display: block;
+    }
+
+    // Kortets barn er span-er av hensyn til HTML-validitet, så de må
+    // blokkifiseres for å stable seg som før
+    > span {
         display: block;
     }
 }
