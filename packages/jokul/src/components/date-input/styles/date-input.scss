@@ -38,6 +38,10 @@
             display: none;
             position: fixed;
             width: 80svw;
+            // Verner sentreringen fra UA-stilsettet mot margin-resets. #7001
+            @media screen and (width < 600px) {
+                margin: auto !important;
+            }
 
             &:popover-open {
                 display: block;
