@@ -4,72 +4,72 @@
             "type": "size",
             "1": {
                 "value": {
-                    "small": "12px",
-                    "medium": "14px",
-                    "large": "14px"
+                    "small": "0.75rem",
+                    "medium": "0.875rem",
+                    "large": "0.875rem"
                 }
             },
             "2": {
                 "value": {
-                    "small": "14px",
-                    "medium": "16px",
-                    "large": "16px"
+                    "small": "0.875rem",
+                    "medium": "1rem",
+                    "large": "1rem"
                 }
             },
             "3": {
                 "value": {
-                    "small": "16px",
-                    "medium": "18px",
-                    "large": "18px"
+                    "small": "1rem",
+                    "medium": "1.125rem",
+                    "large": "1.125rem"
                 }
             },
             "4": {
                 "value": {
-                    "small": "18px",
-                    "medium": "21px",
-                    "large": "21px"
+                    "small": "1.125rem",
+                    "medium": "1.3125rem",
+                    "large": "1.3125rem"
                 }
             },
             "5": {
                 "value": {
-                    "small": "21px",
-                    "medium": "26px",
-                    "large": "26px"
+                    "small": "1.3125rem",
+                    "medium": "1.625rem",
+                    "large": "1.625rem"
                 }
             },
             "6": {
                 "value": {
-                    "small": "26px",
-                    "medium": "32px",
-                    "large": "32px"
+                    "small": "1.625rem",
+                    "medium": "2rem",
+                    "large": "2rem"
                 }
             },
             "7": {
                 "value": {
-                    "small": "32px",
-                    "medium": "40px",
-                    "large": "40px"
+                    "small": "2rem",
+                    "medium": "2.5rem",
+                    "large": "2.5rem"
                 }
             },
             "8": {
                 "value": {
-                    "small": "40px",
-                    "medium": "44px",
-                    "large": "44px"
+                    "small": "2.5rem",
+                    "medium": "2.75rem",
+                    "large": "2.75rem"
                 }
             },
             "9": {
                 "value": {
-                    "small": "44px",
-                    "medium": "46px",
-                    "large": "46px"
+                    "small": "2.75rem",
+                    "medium": "2.875rem",
+                    "large": "2.875rem"
                 }
             },
             "10": {
                 "value": {
-                    "small": "46px",
-                    "medium": "48px",
-                    "large": "48px"
+                    "small": "2.875rem",
+                    "medium": "3rem",
+                    "large": "3rem"
                 }
             }
         },
