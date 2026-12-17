@@ -1,4 +1,5 @@
 import type { EventName, EventProps } from "@/utils/tracking/types";
+import { TRACKING_ATTRIBUTES } from "@fremtind/jokul/metadata";
 import mixpanel from "mixpanel-browser";
 
 const MIXPANEL_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_PROJECT_TOKEN;
@@ -68,7 +69,10 @@ export function initMixpanel() {
         debug: process.env.NODE_ENV === "development",
         track_pageview: "url-with-path-and-query-string",
         disable_persistence: true,
-        autocapture: true,
+        autocapture: {
+            capture_text_content: true,
+            capture_extra_attrs: TRACKING_ATTRIBUTES,
+        },
     });
     mixpanel.register({ environment: process.env.NODE_ENV || "unknown" });
 
