@@ -37,7 +37,7 @@ export const ProgressBar: FC<ProgressBarProps> = ({
             data-track-id={trackingProps?.id}
             data-track-label={title}
             data-track-value={value}
-            data-track-max={max}
+            data-track-max-value={max}
             {...getExtraTrackingAttributes(trackingProps?.extra, rest)}
         >
             <span

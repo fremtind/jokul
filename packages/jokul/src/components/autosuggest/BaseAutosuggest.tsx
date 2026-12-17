@@ -140,7 +140,7 @@ function BaseAutosuggest<T>({
                                             label,
                                         )}
                                         data-track-variant={variant}
-                                        data-track-is-open={isOpen}
+                                        data-track-open={isOpen}
                                         data-track-max-number-of-hits={
                                             maxNumberOfHits
                                         }
