@@ -1,5 +1,24 @@
 # portal
 
+## 1.10.0-next.9
+
+### Minor Changes
+
+- 20ad7ad: Legger til mulighet for å slippe en temafil inn i temabyggeren for å laste inn temaet for redigering.
+- 8ee8119: Legger til mulighet for å lenke til et tema i temabyggeren, slik at man enklere kan fortsette redigering av et tidligere påbegynt tema.
+
+### Patch Changes
+
+- f07b629: Legg til font for Fana Sparebank i Temabyggeren
+- Updated dependencies [59dce14]
+- Updated dependencies [a9796f3]
+- Updated dependencies [ec41083]
+- Updated dependencies [1132572]
+- Updated dependencies [23601a5]
+- Updated dependencies [1c88bec]
+- Updated dependencies [1e66e7e]
+  - @fremtind/jokul@6.1.0-next.9
+
 ## 1.10.0-next.8
 
 ### Minor Changes
