@@ -169,8 +169,8 @@ export const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
                                 getDefaultTrackingLabel(label)
                             }
                             data-track-label={getDefaultTrackingLabel(label)}
-                            data-track-min={minValue}
-                            data-track-max={maxValue}
+                            data-track-min-date={minValue}
+                            data-track-max-date={maxValue}
                             {...getExtraTrackingAttributes(
                                 trackingProps?.extra,
                                 inputAttributes,
