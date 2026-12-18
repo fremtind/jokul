@@ -155,6 +155,85 @@ er rent presentasjonsmessige):
 > normalt å se et nøstet `data-track-component-name="Icon"` på et
 > barn-element inni en komponent som allerede spores.
 
+### Oppslagstabell: hva betyr hvert attributt?
+
+Tabellen over er sortert på komponent, for deg som skal *legge på* sporing.
+Denne er sortert på attributt, for deg som sitter med et event i
+analyseverktøyet og lurer på hva `$el_attr__data-track-stepper` egentlig var.
+Lista finnes også i kode som `TRACKING_ATTRIBUTES`, se
+[Mixpanel autocapture](#mixpanel-autocapture).
+
+De tre første er med på alt som spores. Resten følger bare med på komponentene
+i høyre kolonne.
+
+| Attributt | Hva verdien er | Settes av |
+|---|---|---|
+| `data-track-component-name` | Navnet på komponenten, fra `COMPONENT_NAMES`. | Alle |
+| `data-track-label` | Menneskelig lesbar tekst: knappetekst, feltlabel, filnavn. Settes bare når kilden er en streng eller et tall. | Alle med en tekstkilde |
+| `data-track-id` | Stabil identifikator. Samme tekst som label om du ikke setter den selv. | Alle |
+| `data-track-accept` | Filtypene feltet godtar (`accept`). | FileInput |
+| `data-track-active` | Om lenken peker på siden brukeren står på. | NavLink |
+| `data-track-align` | Om tallet står til venstre eller høyre i feltet. | NumberInput |
+| `data-track-always-open` | Om panelet alltid viser innholdet sitt. Speiler en utdatert prop, se merknad under. | InputPanel, CheckboxPanel |
+| `data-track-amount` | Prisen som vises til høyre i panelet. Settes av deg, se personvernseksjonen. | InputPanel, CheckboxPanel |
+| `data-track-app-name` | Appen som bruker Jøkul. Ligger på `<html>`, ikke på elementet. | `CookieConsentProvider` |
+| `data-track-auto-expand` | Om tekstområdet vokser med innholdet. | TextArea |
+| `data-track-back` | Om lenken fører brukeren bakover. | NavLink |
+| `data-track-blocking` | Om samtykkedialogen sperrer resten av siden. | CookieConsent |
+| `data-track-bold` | Om teksten er uthevet. | Typography (Text) |
+| `data-track-clickable` | Om hele kortet er klikkbart. | Card |
+| `data-track-collapse-to-list` | Om tabellen går over til listevisning på smal skjerm. | Table |
+| `data-track-current-page` | Sidetallet brukeren står på. | Pagination |
+| `data-track-default-tab` | Indeksen til fanen som er valgt fra start. | Tabs |
+| `data-track-dismissed` | Om meldingen er lukket. | Message, SystemMessage |
+| `data-track-expand-direction` | Hvilken vei panelet utvider seg. | Expander |
+| `data-track-external` | Om lenken går ut av appen. | Link |
+| `data-track-file-size` | Størrelsen på filen. | File |
+| `data-track-from` | Hva nedtellingen starter på. | Countdown |
+| `data-track-full-width` | Om meldingen går i full bredde. | Message |
+| `data-track-has-tag-hover` | Om de valgte verdiene viser full tekst i en tooltip ved hover. | Combobox |
+| `data-track-icon-position` | Hvilken side av teksten hjelpeikonet står på. | Help |
+| `data-track-indeterminate` | Om avkrysningsboksen står i mellomtilstand. | Checkbox |
+| `data-track-initial-open` | Om tooltipen var åpen fra start. | Tooltip |
+| `data-track-inline` | Om feltene ligger på rad i stedet for under hverandre. | Checkbox, InputGroup |
+| `data-track-input-type` | `type` på inndata-feltet, f.eks. `email` eller `tel`. | TextInput |
+| `data-track-last-element` | Om brødsmulen er den siste, altså siden brukeren står på. | BreadcrumbItem |
+| `data-track-max-content-width` | Maksbredden på innholdet. | SystemMessage |
+| `data-track-max-date` | Seneste dato feltet godtar. | DateInput |
+| `data-track-max-length` | Hvor mange tegn feltet godtar. | TextInput |
+| `data-track-max-number-of-hits` | Hvor mange forslag som vises om gangen. | Autosuggest |
+| `data-track-max-value` | Verdien som utgjør full framdriftslinje. | ProgressBar |
+| `data-track-max-visible-toasts` | Hvor mange varsler som vises samtidig. | Toast |
+| `data-track-min-date` | Tidligste dato feltet godtar. | DateInput |
+| `data-track-multiple` | Om flere verdier eller filer kan velges. | FileInput, Select |
+| `data-track-number-of-pages` | Totalt antall sider. | Pagination |
+| `data-track-open` | Om panelet, popoveren, forslagslista eller menyen er åpen. | Autosuggest, Expander, Menu, Popover |
+| `data-track-open-on-hover` | Om menyen åpnes av at markøren føres over. | Menu |
+| `data-track-outlined` | Om komponenten har ramme i stedet for fylt bakgrunn. | Card, ExpandablePanel |
+| `data-track-padding` | Luftnivået i kortet. | Card |
+| `data-track-panel-type` | Om panelet oppfører seg som `radio` eller `checkbox`. | InputPanel, CheckboxPanel |
+| `data-track-paused` | Om nedtellingen står stille. | Countdown |
+| `data-track-placement` | Hvor elementet er plassert, eller er tiltenkt plassert. | Help, Menu, Modal, Popover, Toast, Tooltip |
+| `data-track-question-type` | Spørsmålstypen: `radio`, `checkbox`, `text` eller `smiley`. | Feedback |
+| `data-track-rows` | Høyden på tekstområdet, i rader. | TextArea |
+| `data-track-searchable` | Om nedtrekkslista kan søkes i. | Select |
+| `data-track-selected` | Om avkrysningsboksen eller radioknappen er valgt. | Checkbox, RadioButton |
+| `data-track-show-button-text` | Om hjelpeknappen viser tekst ved siden av ikonet. | Help |
+| `data-track-size` | Tekststørrelsen. | Typography (Text, Title) |
+| `data-track-slide-in` | Om modalen glir inn fra siden. | Modal |
+| `data-track-state` | Tilstanden til filen, f.eks. lastet opp eller feilet. | File |
+| `data-track-stepper` | Om tallfeltet har plus- og minusknapper. | NumberInput |
+| `data-track-subdued` | Om teksten er dempet. | Typography (Text) |
+| `data-track-team` | Teamet som eier appen. Ligger på `<html>`, ikke på elementet. | `CookieConsentProvider` |
+| `data-track-trigger-on` | Om tooltipen åpnes ved klikk eller hover. | Tooltip |
+| `data-track-value` | Hvor langt framdriftslinja har kommet. | ProgressBar |
+| `data-track-variant` | Variantnavnet, f.eks. `ghost` på en Button. | Autosuggest, Button, Chip, File, FileInput, Help, Icon, Loader, Tag |
+| `data-track-width` | Bredden på tallfeltet. | NumberInput |
+
+> **`data-track-always-open`** speiler `alwaysOpen`-propen, som er utdatert og
+> ikke lenger har noen effekt på utseendet. Attributtet følger med så lenge
+> propen finnes, men ikke bygg analyser på det.
+
 #### Attributter som har byttet navn
 
 Ni attributter het noe annet tidligere. Enten fordi to navn beskrev det samme,
@@ -437,21 +516,26 @@ dataLayer.push({
 
 ## Mixpanel autocapture
 
-Mixpanel plukker automatisk opp alle `data-*`-attributter på elementet
-som klikkes eller endres, og legger dem i event-properties med
-nøkkelformatet `$el_attr__<attributt-navn>`. Ingen kode per komponent
-nødvendig.
+Mixpanel fanger `data-*`-attributter **bare hvis du ber om det**. Som standard
+plukker autocapture opp `aria-label`, `aria-labelledby`, `aria-describedby`,
+`href`, `name`, `role`, `title` og `type` — og ingenting annet. Attributtene
+våre må navngis eksplisitt i `capture_extra_attrs`, og det finnes ingen
+wildcard: `data-track-*` som mønster virker ikke. Står den lista tom, får du
+klikk-events helt uten spor av hvilken komponent som ble klikket.
+
+Derfor eksporterer vi navnene, så du slipper å vedlikeholde lista selv.
 
 ### 1. Slå på autocapture, og registrer app/team
 
-Super-properties henger seg automatisk på alle events. Attributtene for
-app og team ligger på `<html>` og fanges ikke av
-autocapture, så de må registreres her i stedet:
-
 ```ts
+import { TRACKING_ATTRIBUTES } from "@fremtind/jokul/metadata";
 import mixpanel from "mixpanel-browser";
 
-mixpanel.init("DITT_PROSJEKT_TOKEN", { autocapture: true });
+mixpanel.init("DITT_PROSJEKT_TOKEN", {
+    autocapture: {
+        capture_extra_attrs: TRACKING_ATTRIBUTES,
+    },
+});
 
 const root = document.documentElement;
 mixpanel.register({
@@ -459,6 +543,10 @@ mixpanel.register({
     team: root.getAttribute("data-track-team"),
 });
 ```
+
+Super-properties henger seg automatisk på alle events. Attributtene for app og
+team ligger på `<html>`, som aldri er elementet brukeren klikker på, så de
+fanges ikke av `capture_extra_attrs` heller — de må registreres slik som over.
 
 > **Rekkefølge:** attributtene settes først når brukeren har godtatt
 > statistikk. Kjør `register` etter at samtykket er i boks. Gjerne
@@ -487,9 +575,17 @@ gir et `[Auto] Element Click`-event med blant annet:
 }
 ```
 
-> `extra`-propen gir vanlige `data-track-*`-attributter, så de fanges
-> opp automatisk. `extra: { avtale: "V20" }` blir
+> `extra`-propen gir vanlige `data-track-*`-attributter, men siden vi ikke
+> kjenner navnene dine må du legge dem til i `capture_extra_attrs` selv:
+> `capture_extra_attrs: [...TRACKING_ATTRIBUTES, "data-track-avtale"]` gir deg
 > `$el_attr__data-track-avtale`.
+
+> **`$el_attr__*` kommer fra elementet som faktisk ble klikket.** Treffer
+> brukeren et nøstet tekstelement inni komponenten — `.jkl-button__text` ligger
+> to nivåer under `.jkl-button` — er det tekstelementet som er målet, og
+> komponentens attributter havner i `$elements`-lista i stedet for som
+> toppnivå-properties. Breakdowns i Mixpanel-UI-et går på toppnivået, så regn
+> med at noen klikk mangler dem.
 
 ## Samtykke
 
