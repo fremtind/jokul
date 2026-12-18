@@ -1,5 +1,11 @@
 # Change Log
 
+## 5.8.1
+
+### Patch Changes
+
+- d83c570: Fikser en feil der det ble rendret et React.Fragment med props i `SupportLabel`, som fører til forstyrrende feilmeldinger i konsollen under utvikling/testkjøring.
+
 ## 5.8.0
 
 ### Minor Changes
