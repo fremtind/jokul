@@ -1,5 +1,12 @@
 # portal
 
+## 1.11.12
+
+### Patch Changes
+
+- Updated dependencies [d83c570]
+  - @fremtind/jokul@5.8.1
+
 ## 1.11.11
 
 ### Patch Changes
