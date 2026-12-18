@@ -1,5 +1,11 @@
 # Change Log
 
+## 6.4.1
+
+### Patch Changes
+
+- 32a496e: Fikser en feil der det ble rendret et React.Fragment med props i `SupportLabel`, som fører til forstyrrende feilmeldinger i konsollen under utvikling/testkjøring.
+
 ## 6.4.0
 
 ### Minor Changes
