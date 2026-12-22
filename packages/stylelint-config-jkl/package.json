@@ -1,6 +1,6 @@
 {
     "name": "@fremtind/stylelint-config-jkl",
-    "version": "8.1.2",
+    "version": "8.2.0-next.0",
     "description": "Styleint configuration for Jøkul",
     "keywords": ["stylelint", "jøkul", "fremtind"],
     "publishConfig": {
