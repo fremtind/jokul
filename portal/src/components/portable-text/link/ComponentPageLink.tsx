@@ -7,11 +7,11 @@ import { Link } from "@fremtind/jokul/link";
 import clsx from "clsx";
 import type { PortableTextMarkComponentProps } from "next-sanity";
 import NextLink from "next/link";
-import { useId, useRef } from "react";
-import { createPortal } from "react-dom";
+import { useId } from "react";
 
 import overview from "../../overview/overview.module.scss";
 import style from "./component-page-link.module.scss";
+import { useInterestFallback } from "./useInterestFallback";
 
 type LinkProps = PortableTextMarkComponentProps<{
     _type: "componentPageLink";
@@ -19,29 +19,12 @@ type LinkProps = PortableTextMarkComponentProps<{
 }>;
 
 export const ComponentPageLink = ({ value, children }: LinkProps) => {
-    const id = useId();
-    const popoverRef = useRef<HTMLDivElement>(null);
-    const linkRef = useRef<HTMLAnchorElement>(null);
-
-    let openTimeout: NodeJS.Timeout;
-    let closeTimeout: NodeJS.Timeout;
-
-    const openPopover = () => {
-        openTimeout = setTimeout(
-            // @ts-ignore Joda, source finnes: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/showPopover#source
-            () => popoverRef.current?.showPopover({ source: linkRef.current }),
-            150,
-        );
-    };
-
-    const closePopover = () => {
-        clearTimeout(openTimeout);
-        closeTimeout = setTimeout(() => popoverRef.current?.hidePopover(), 250);
-    };
-
-    const cancelClose = () => {
-        clearTimeout(closeTimeout);
-    };
+    // useId kan inneholde tegn som ikke er gyldige i et CSS-ident (React 18
+    // gir f.eks. «:R0:»), og navnet brukes som anker-navn
+    const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+    const popoverId = `${id}-popover`;
+    const anchorName = `--${id}-trigger`;
+    const { triggerProps, popoverProps } = useInterestFallback(popoverId);
 
     if (!value?.component) return null;
 
@@ -51,53 +34,41 @@ export const ComponentPageLink = ({ value, children }: LinkProps) => {
     return (
         <>
             <Link
-                ref={linkRef}
-                // @ts-ignore
-                style={{ anchorName: `--${slug}-${id}-trigger` }}
-                id={`${slug}-${id}-trigger`}
                 as={NextLink}
                 href={slug}
-                onFocus={openPopover}
-                onMouseEnter={openPopover}
-                onBlur={closePopover}
-                onMouseLeave={closePopover}
+                className={style.componentPageLinkTrigger}
+                // @ts-ignore interestfor finnes ikke i React-typene ennå
+                interestfor={popoverId}
+                // @ts-ignore anchorName finnes ikke i React-typene ennå
+                style={{ anchorName }}
+                {...triggerProps}
             >
                 {name || children}
             </Link>
-            {createPortal(
-                <Card
-                    as="div"
-                    padding="m"
-                    className={clsx(
-                        overview.card,
-                        style.componentPageLinkPopover,
-                    )}
-                    ref={popoverRef}
-                    id={`${slug}-${id}-popover`}
-                    // @ts-ignore
-                    popover="auto"
-                    // @ts-ignore
-                    style={{ positionAnchor: `--${slug}-${id}-trigger` }}
-                    onMouseEnter={cancelClose}
-                    onFocus={cancelClose}
-                    onMouseLeave={closePopover}
-                    onBlur={closePopover}
-                >
-                    <p className={overview.name}>{name}</p>
-                    {short_description && (
-                        <p className={overview.description}>
-                            {short_description}
-                        </p>
-                    )}
-                    <OverviewThumbnail
-                        darkImage={images.dark}
-                        lightImage={images.light}
-                    />
-                </Card>,
-                // Vi rendrer popoveren rett i body for å unngå å legge
-                // et div-element inne i et p-element (som ikke er lov)
-                document.body,
-            )}
+            {/* Kortet rendres som phrasing content (span og picture) slik at
+                det er gyldig inne i avsnittets p-element uten en portal */}
+            <Card
+                as="span"
+                padding="m"
+                className={clsx(overview.card, style.componentPageLinkPopover)}
+                id={popoverId}
+                // @ts-ignore
+                popover="auto"
+                // @ts-ignore
+                style={{ positionAnchor: anchorName }}
+                {...popoverProps}
+            >
+                <span className={overview.name}>{name}</span>
+                {short_description && (
+                    <span className={overview.description}>
+                        {short_description}
+                    </span>
+                )}
+                <OverviewThumbnail
+                    darkImage={images.dark}
+                    lightImage={images.light}
+                />
+            </Card>
         </>
     );
 };
