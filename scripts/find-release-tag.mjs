@@ -6,7 +6,7 @@
  * branch vi står på:
  *
  *   - `jokul-N.x`: "latest" hvis branchen er markert med "latest": true i
- *     .github/maintained-versions.json, ellers "version-N".
+ *     .github/maintained-versions.json på main, ellers "version-N".
  *   - `main`: tag-en definert i .changeset/pre.json, eller "latest" hvis
  *     filen ikke finnes.
  *
@@ -21,11 +21,38 @@
  * Kjøring: node scripts/find-release-tag.mjs --ref jokul-6.x
  */
 
+import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const MAINTAINED_VERSIONS = ".github/maintained-versions.json";
+
+function git(args) {
+    return execFileSync("git", args, { cwd: ROOT, encoding: "utf8" }).trim();
+}
+
+/**
+ * Leser registeret fra main, ikke fra grenen vi står på. Vedlikeholdsgrenene
+ * har sine egne kopier, men de drifter: registerendringen committes bare på
+ * main, og en chore-PR uten changeset blir ikke auto-backportet. En gren som
+ * leste sin egen utdaterte kopi ville publisert "latest" i stedet for
+ * "version-N" — eller omvendt — etter at flagget er flyttet.
+ */
+function readMaintainedVersions() {
+    // actions/checkout henter bare den pushede grenen, så main må hentes.
+    // En grunn klone (CI) holdes grunn, en full klone (lokalt) utvides ikke.
+    const shallow = git(["rev-parse", "--is-shallow-repository"]) === "true";
+    git([
+        "fetch",
+        "--no-tags",
+        ...(shallow ? ["--depth=1"] : []),
+        "origin",
+        "main",
+    ]);
+    return JSON.parse(git(["show", `FETCH_HEAD:${MAINTAINED_VERSIONS}`]));
+}
 
 function writeOutput(key, value) {
     if (process.env.GITHUB_OUTPUT) {
@@ -47,12 +74,7 @@ function findTag(refName) {
     const jokulBranchMatch = refName.match(/^jokul-([0-9]+)\.x$/);
     if (jokulBranchMatch) {
         const version = jokulBranchMatch[1];
-        const targets = JSON.parse(
-            readFileSync(
-                join(ROOT, ".github/maintained-versions.json"),
-                "utf8",
-            ),
-        );
+        const targets = readMaintainedVersions();
         const target = targets.find((t) => t.branch === refName);
         return target?.latest ? "latest" : `version-${version}`;
     }
