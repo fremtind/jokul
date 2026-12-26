@@ -86,7 +86,7 @@ export const Feedback = ({
                 getDefaultTrackingLabel(mainQuestionProps.label)
             }
             data-track-label={getDefaultTrackingLabel(mainQuestionProps.label)}
-            data-track-type={mainQuestionProps.type}
+            data-track-question-type={mainQuestionProps.type}
             {...getExtraTrackingAttributes(
                 trackingProps?.extra,
                 mainQuestionProps,

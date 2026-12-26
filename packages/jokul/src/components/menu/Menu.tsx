@@ -201,9 +201,9 @@ const MenuComponent = forwardRef<HTMLButtonElement, MenuProps>(
                                 ref={refs.setFloating}
                                 data-track-component-name={COMPONENT_NAMES.Menu}
                                 data-track-id={trackingProps?.id}
-                                data-track-initial-placement={initialPlacement}
+                                data-track-placement={initialPlacement}
                                 data-track-open-on-hover={openOnHover}
-                                data-track-is-open={isOpen}
+                                data-track-open={isOpen}
                                 {...getExtraTrackingAttributes(
                                     trackingProps?.extra,
                                     props,

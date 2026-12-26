@@ -59,7 +59,7 @@ export const BaseRadioButton = forwardRef<
                     trackingProps?.id ?? getDefaultTrackingLabel(trackingLabel)
                 }
                 data-track-label={getDefaultTrackingLabel(trackingLabel)}
-                data-track-checked={
+                data-track-selected={
                     disableDefaultTrackingProps ? undefined : checked
                 }
                 {...trackingExtraProps}

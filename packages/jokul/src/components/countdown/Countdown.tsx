@@ -35,7 +35,7 @@ export const Countdown: FC<CountdownProps> = ({
             data-track-component-name={COMPONENT_NAMES.Countdown}
             data-track-id={trackingProps?.id}
             data-track-from={from}
-            data-track-is-paused={isPaused}
+            data-track-paused={isPaused}
             {...getExtraTrackingAttributes(trackingProps?.extra, rest)}
         >
             <span

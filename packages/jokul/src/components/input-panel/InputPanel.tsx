@@ -29,7 +29,7 @@ export const InputPanel = forwardRef(function BasePanel(
             ? COMPONENT_NAMES.CheckboxPanel
             : COMPONENT_NAMES.RadioPanel;
     const trackingExtraProps = {
-        "data-track-type": type,
+        "data-track-panel-type": type,
         "data-track-always-open": _alwaysOpen,
         "data-track-amount": amount,
     };

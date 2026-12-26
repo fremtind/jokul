@@ -92,37 +92,37 @@ Ikke alle komponenter har en naturlig tekstkilde å hente label/id fra. Der det 
 
 | Komponent | `COMPONENT_NAMES`-nøkkel | `data-track-label`/`-id` hentes fra | Ekstra attributter |
 |---|---|---|---|
-| Autosuggest | `Autosuggest` | `label`-prop | `data-track-variant`, `data-track-is-open`, `data-track-max-number-of-hits` |
-| BreadcrumbItem | `Breadcrumb` | `children` | `data-track-is-last-element` |
+| Autosuggest | `Autosuggest` | `label`-prop | `data-track-variant`, `data-track-open`, `data-track-max-number-of-hits` |
+| BreadcrumbItem | `Breadcrumb` | `children` | `data-track-last-element` |
 | Button | `Button` | `children` | `data-track-variant` |
 | Card | `Card` | `children` | `data-track-padding`, `data-track-outlined`, `data-track-clickable` |
 | Checkbox | `Checkbox` | `children` | `data-track-selected`, `data-track-indeterminate`, `data-track-inline` |
-| CheckboxPanel | `CheckboxPanel` | `label`-prop | `data-track-type`, `data-track-always-open`, `data-track-amount` |
+| CheckboxPanel | `CheckboxPanel` | `label`-prop | `data-track-panel-type`, `data-track-always-open`, `data-track-amount` |
 | Chip | `Chip` | `children` | `data-track-variant` |
 | Combobox | `Combobox` | `label`-prop | `data-track-has-tag-hover` |
 | CookieConsent | `CookieConsent` | – | `data-track-blocking` |
-| Countdown | `Countdown` | – | `data-track-from`, `data-track-is-paused` |
-| DateInput | `DateInput` | `label`-prop | `data-track-min`, `data-track-max` |
+| Countdown | `Countdown` | – | `data-track-from`, `data-track-paused` |
+| DateInput | `DateInput` | `label`-prop | `data-track-min-date`, `data-track-max-date` |
 | Expander (header) | `Expander` | `children` | `data-track-open`, `data-track-expand-direction` |
 | ExpandablePanel (container) | `Expander` | – | `data-track-outlined` |
-| Feedback | `Feedback` | `mainQuestionProps.label` | `data-track-type` |
+| Feedback | `Feedback` | `mainQuestionProps.label` | `data-track-question-type` |
 | File | `File` | `fileName` | `data-track-state`, `data-track-variant`, `data-track-file-size` |
 | FileInput | `FileInput` | – | `data-track-accept`, `data-track-multiple`, `data-track-variant` |
-| Help | `Help` | `buttonText`-prop | `data-track-position`, `data-track-icon-position`, `data-track-show-button-text` |
+| Help | `Help` | `buttonText`-prop | `data-track-placement`, `data-track-icon-position`, `data-track-show-button-text` |
 | Icon | `Icon` | – | `data-track-variant` |
 | InputGroup | `InputGroup` | `label`-prop | `data-track-inline` |
-| InputPanel (RadioPanel) | `RadioPanel` | `label`-prop | `data-track-type`, `data-track-always-open`, `data-track-amount` |
+| InputPanel (RadioPanel) | `RadioPanel` | `label`-prop | `data-track-panel-type`, `data-track-always-open`, `data-track-amount` |
 | Link | `Link` | `children` | `data-track-external` |
 | Loader | `Loader` | `textDescription`-prop | `data-track-variant` |
-| Menu | `Menu` | – | `data-track-initial-placement`, `data-track-open-on-hover`, `data-track-is-open` |
+| Menu | `Menu` | – | `data-track-placement`, `data-track-open-on-hover`, `data-track-open` |
 | Message | `Message` | `children` | `data-track-dismissed`, `data-track-full-width` |
 | Modal (ModalContainer) | `Modal` | – | `data-track-placement`, `data-track-slide-in` |
 | NavLink | `NavLink` | `children` | `data-track-active`, `data-track-back` |
 | NumberInput | `NumberInput` | `label`-prop | `data-track-stepper`, `data-track-align`, `data-track-width` |
 | Pagination | `Pagination` | – | `data-track-current-page`, `data-track-number-of-pages` |
 | Popover | `Popover` | – | `data-track-placement`, `data-track-open` |
-| ProgressBar | `ProgressBar` | `title`-prop (kun label, ikke id) | `data-track-value`, `data-track-max` |
-| RadioButton | `RadioButton` | `label`/`children` | `data-track-checked` |
+| ProgressBar | `ProgressBar` | `title`-prop (kun label, ikke id) | `data-track-value`, `data-track-max-value` |
+| RadioButton | `RadioButton` | `label`/`children` | `data-track-selected` |
 | Search | `Search` | `label`-prop | *(ingen ekstra sentrale props. `data-track-value` er bevisst utelatt, se personvernseksjonen)* |
 | Select | `Select` | `label`-prop | `data-track-multiple`, `data-track-searchable` |
 | SystemMessage | `SystemMessage` | `children` | `data-track-dismissed`, `data-track-max-content-width` |
@@ -130,7 +130,7 @@ Ikke alle komponenter har en naturlig tekstkilde å hente label/id fra. Der det 
 | Tabs | `Tabs` | – | `data-track-default-tab` |
 | Tag | `Tag` | `children` | `data-track-variant` |
 | TextArea | `TextArea` | `label`-prop | `data-track-rows`, `data-track-auto-expand` |
-| TextInput | `TextInput` | `label`-prop | `data-track-type`, `data-track-max-length` |
+| TextInput | `TextInput` | `label`-prop | `data-track-input-type`, `data-track-max-length` |
 | Toast (ToastRegion) | `Toast` | – | `data-track-placement`, `data-track-max-visible-toasts` |
 | ToggleSwitch | `ToggleSwitch` | `children` | *(ingen ekstra sentrale props)* |
 | Tooltip | `Tooltip` | – | `data-track-placement`, `data-track-trigger-on`, `data-track-initial-open` |
@@ -154,6 +154,32 @@ er rent presentasjonsmessige):
 > komponenter (f.eks. som `aria-hidden`-ikon i `Button`), så det er helt
 > normalt å se et nøstet `data-track-component-name="Icon"` på et
 > barn-element inni en komponent som allerede spores.
+
+#### Attributter som har byttet navn
+
+Ni attributter het noe annet tidligere. Enten fordi to navn beskrev det samme,
+eller — verre — fordi ett navn dekket to ulike ting, så en nedbrytning på
+`data-track-max` blandet datoer og prosenter i samme kolonne.
+
+| Het før | Heter nå | Komponenter |
+|---|---|---|
+| `data-track-checked` | `data-track-selected` | RadioButton |
+| `data-track-is-open` | `data-track-open` | Autosuggest, Menu |
+| `data-track-is-paused` | `data-track-paused` | Countdown |
+| `data-track-is-last-element` | `data-track-last-element` | BreadcrumbItem |
+| `data-track-position` | `data-track-placement` | Help |
+| `data-track-initial-placement` | `data-track-placement` | Menu |
+| `data-track-min` | `data-track-min-date` | DateInput |
+| `data-track-max` | `data-track-max-date` | DateInput |
+| `data-track-max` | `data-track-max-value` | ProgressBar |
+| `data-track-type` | `data-track-input-type` | TextInput |
+| `data-track-type` | `data-track-panel-type` | InputPanel, CheckboxPanel |
+| `data-track-type` | `data-track-question-type` | Feedback |
+
+Ingen props endret seg, så koden din fortsetter å virke. Det som ryker er
+lagrede rapporter, GTM-utløsere og segmenter som filtrerer på de gamle navnene.
+Setter du et av dem direkte i JSX for å overstyre defaulten, må du bytte navn
+der også — ellers får du begge attributtene i DOM-en.
 
 ### Hvor i DOM-en havner attributtene?
 

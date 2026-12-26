@@ -54,7 +54,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
                         trackingProps?.id ?? getDefaultTrackingLabel(label)
                     }
                     data-track-label={getDefaultTrackingLabel(label)}
-                    data-track-type={rest.type}
+                    data-track-input-type={rest.type}
                     data-track-max-length={rest.maxLength}
                     {...getExtraTrackingAttributes(trackingProps?.extra, rest)}
                 />

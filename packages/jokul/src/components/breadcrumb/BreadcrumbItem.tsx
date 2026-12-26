@@ -36,7 +36,7 @@ export const BreadcrumbItem = ({
                                 COMPONENT_NAMES.Breadcrumb,
                             "data-track-id": trackingProps?.id ?? trackingLabel,
                             "data-track-label": trackingLabel,
-                            "data-track-is-last-element": isLastElement,
+                            "data-track-last-element": isLastElement,
                             ...getExtraTrackingAttributes(
                                 trackingProps?.extra,
                                 child.props,
