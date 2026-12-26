@@ -59,3 +59,78 @@ export const COMPONENT_NAMES = {
 } as const;
 
 export type ComponentName = keyof typeof COMPONENT_NAMES;
+
+/**
+ * Alle `data-track-*`-attributtene komponentene våre setter i DOM-en.
+ *
+ * Analyseverktøy fanger som regel bare attributter de får navnet på — Mixpanels
+ * `capture_extra_attrs` har for eksempel ingen wildcard — så lista er ment å
+ * mates rett inn i oppsettet hos konsumenten. Den dekker ikke egendefinerte felt
+ * fra `trackingProps.extra`, som per definisjon er ukjente for oss.
+ *
+ * En test i `tracking.test.tsx` feiler hvis en komponent setter et attributt som
+ * ikke står her.
+ */
+export const TRACKING_ATTRIBUTES = [
+    "data-track-accept",
+    "data-track-active",
+    "data-track-align",
+    "data-track-always-open",
+    "data-track-amount",
+    "data-track-app-name",
+    "data-track-auto-expand",
+    "data-track-back",
+    "data-track-blocking",
+    "data-track-bold",
+    "data-track-clickable",
+    "data-track-collapse-to-list",
+    "data-track-component-name",
+    "data-track-current-page",
+    "data-track-default-tab",
+    "data-track-dismissed",
+    "data-track-expand-direction",
+    "data-track-external",
+    "data-track-file-size",
+    "data-track-from",
+    "data-track-full-width",
+    "data-track-has-tag-hover",
+    "data-track-icon-position",
+    "data-track-id",
+    "data-track-indeterminate",
+    "data-track-initial-open",
+    "data-track-inline",
+    "data-track-input-type",
+    "data-track-label",
+    "data-track-last-element",
+    "data-track-max-content-width",
+    "data-track-max-date",
+    "data-track-max-length",
+    "data-track-max-number-of-hits",
+    "data-track-max-value",
+    "data-track-max-visible-toasts",
+    "data-track-min-date",
+    "data-track-multiple",
+    "data-track-number-of-pages",
+    "data-track-open",
+    "data-track-open-on-hover",
+    "data-track-outlined",
+    "data-track-padding",
+    "data-track-panel-type",
+    "data-track-paused",
+    "data-track-placement",
+    "data-track-question-type",
+    "data-track-rows",
+    "data-track-searchable",
+    "data-track-selected",
+    "data-track-show-button-text",
+    "data-track-size",
+    "data-track-slide-in",
+    "data-track-state",
+    "data-track-stepper",
+    "data-track-subdued",
+    "data-track-team",
+    "data-track-trigger-on",
+    "data-track-value",
+    "data-track-variant",
+    "data-track-width",
+];

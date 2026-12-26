@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import React from "react";
 import { describe, expect, it } from "vitest";
@@ -5,6 +7,7 @@ import { Button } from "./button/Button.js";
 import { Card } from "./card/Card.js";
 import { DateInput } from "./date-input/DateInput.js";
 import { Link } from "./link/Link.js";
+import { TRACKING_ATTRIBUTES } from "./metadata.js";
 import { Select } from "./select/Select.js";
 import { TextInput } from "./text-input/TextInput.js";
 import { ToggleSwitch } from "./toggle-switch/ToggleSwitch.js";
@@ -127,5 +130,33 @@ describe("data-track-attributter", () => {
             "data-track-component-name",
             "MinLenke",
         );
+    });
+
+    it("registrerer alle attributtene komponentene setter i TRACKING_ATTRIBUTES", () => {
+        const kildefiler = readdirSync(import.meta.dirname, {
+            recursive: true,
+            encoding: "utf-8",
+        }).filter(
+            (fil) =>
+                /\.tsx?$/.test(fil) &&
+                !/\.test\.|[/\\](stories|development)[/\\]|^metadata\.ts$/.test(
+                    fil,
+                ),
+        );
+
+        const brukteAttributter = new Set(
+            kildefiler.flatMap(
+                (fil) =>
+                    readFileSync(join(import.meta.dirname, fil), "utf-8").match(
+                        /data-track-[a-z-]+/g,
+                    ) ?? [],
+            ),
+        );
+
+        const uregistrerte = [...brukteAttributter].filter(
+            (attributt) => !TRACKING_ATTRIBUTES.includes(attributt),
+        );
+
+        expect(uregistrerte).toEqual([]);
     });
 });
